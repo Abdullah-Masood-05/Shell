@@ -219,12 +219,64 @@ namespace Nilesoft
 				return result;
 			}
 
+			// One part of a dotted version ("7.5.4.0"), moving p past it and its dot.
+			// A missing or non-numeric part is 0.
+			static unsigned long next_version_part(const wchar_t *&p) noexcept
+			{
+				unsigned long v = 0;
+				if(!p)
+					return 0;
+				while(*p >= L'0' && *p <= L'9')
+					v = v * 10 + (*p++ - L'0');
+				while(*p && *p != L'.')
+					p++;
+				if(*p == L'.')
+					p++;
+				return v;
+			}
+
+			// Compares dotted versions numerically, up to 4 parts: <0, 0 or >0.
+			static int compare_version(const wchar_t *a, const wchar_t *b) noexcept
+			{
+				for(int i = 0; i < 4; i++)
+				{
+					auto va = next_version_part(a);
+					auto vb = next_version_part(b);
+					if(va != vb)
+						return va < vb ? -1 : 1;
+				}
+				return 0;
+			}
+
+			// Older versions of a package can stay registered after an update, so a plain
+			// first match may point at a folder that no longer exists. Prefer packages
+			// whose folder is on disk, then the highest version.
 			const Package *find(const wchar_t *name) const
 			{
+				const Package *best = nullptr;
+				bool best_exists = false;
+
 				for(auto &pk : list)
-					if(pk.id.contains(name))
-						return &pk;
-				return nullptr;
+				{
+					if(!pk.id.contains(name))
+						continue;
+
+					bool on_disk = false;
+					if(!pk.path.empty())
+					{
+						DWORD attr = ::GetFileAttributesW(pk.path.c_str());
+						on_disk = attr != INVALID_FILE_ATTRIBUTES && (attr & FILE_ATTRIBUTE_DIRECTORY);
+					}
+
+					if(!best
+						|| (on_disk && !best_exists)
+						|| (on_disk == best_exists && compare_version(pk.version.c_str(), best->version.c_str()) > 0))
+					{
+						best = &pk;
+						best_exists = on_disk;
+					}
+				}
+				return best;
 			}
 
 			bool exists(const wchar_t *name) const
