@@ -12,6 +12,13 @@ void applyTitleBar(HWND hwnd, bool dark)
     DwmSetWindowAttribute(hwnd, DWMWA_USE_IMMERSIVE_DARK_MODE, &useDark, sizeof useDark);
     int backdrop = DWMSBT_MAINWINDOW; // Mica
     DwmSetWindowAttribute(hwnd, DWMWA_SYSTEMBACKDROP_TYPE, &backdrop, sizeof backdrop);
+    // The title bar in the app's own colours (Tokens.bg and Tokens.text in tokens.slint),
+    // so it joins the window instead of a near-black strip over the navy app. Windows 11
+    // only; older systems ignore it and keep the plain dark or light title bar.
+    COLORREF caption = dark ? RGB(0x10, 0x18, 0x23) : RGB(0xF3, 0xF6, 0xFB);
+    COLORREF text = dark ? RGB(0xE5, 0xE7, 0xEB) : RGB(0x0F, 0x17, 0x2A);
+    DwmSetWindowAttribute(hwnd, DWMWA_CAPTION_COLOR, &caption, sizeof caption);
+    DwmSetWindowAttribute(hwnd, DWMWA_TEXT_COLOR, &text, sizeof text);
     // Repaint the non-client area so a theme switch shows at once.
     SetWindowPos(hwnd, nullptr, 0, 0, 0, 0,
                  SWP_NOMOVE | SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE | SWP_FRAMECHANGED);
