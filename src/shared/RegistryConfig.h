@@ -174,8 +174,8 @@ namespace Nilesoft
 				auto root = Root(scope);
 				if(KeyExists(root, ClsidKey(CLS_ContextMenu)))
 					return true;
-				// Icon overlay and folder extensions are only ever registered
-				// machine-wide.
+				// The icon overlay is only registered machine-wide, and per-user
+				// folder extensions always come with the context menu.
 				return scope == RegScope::Machine &&
 					(KeyExists(root, ClsidKey(CLS_IconOverlay)) || KeyExists(root, ClsidKey(CLS_FolderExtensions)));
 			}
@@ -204,8 +204,9 @@ namespace Nilesoft
 
 				Shell registers up to three CLSIDs, all served by shell.dll:
 				  {...BAF1} context menu, {...BAF2} icon overlay, and {...BAF3}
-				  folder extensions (Drive\shellex\FolderExtensions; machine only,
-				  and not written by current builds).
+				  folder extensions (Drive\shellex\FolderExtensions). Machine and
+				  per-user registration both write it: it is what makes Explorer
+				  load shell.dll while it starts, before the first right-click.
 				Explorer loads the DLL each of them names. When one still names an
 				older copy (a manual install in C:\Windows\nilesoft, an earlier
 				install folder), Explorer maps two shell.dll files, both hook the
@@ -532,8 +533,9 @@ namespace Nilesoft
 
 			// Per-user registration. Writes only below HKEY_CURRENT_USER, so it
 			// needs no elevation. Covers the context-menu handler for the same
-			// classes as machine mode and the .nss association; the icon overlay
-			// and folder extensions are machine-only (HKLM) and are skipped.
+			// classes as machine mode, the folder extensions entry (so Explorer
+			// loads shell.dll at start, best effort) and the .nss association;
+			// the icon overlay lives in HKLM and is skipped.
 			static bool RegisterUser(const wchar_t *dllPath)
 			{
 				if(!dllPath || !dllPath[0])
@@ -544,10 +546,11 @@ namespace Nilesoft
 
 				constexpr auto scope = RegScope::User;
 
-				// Only the context menu is registered per user; an icon overlay
-				// or folder extension CLSID in HKCU naming another DLL is removed.
+				// The context menu and folder extensions are registered per user;
+				// an icon overlay CLSID in HKCU naming another DLL is removed.
 				REGOP user{};
 				user.CONTEXTMENU = true;
+				user.FOLDEREXTENSIONS = true;
 				RepairStale(scope, dllPath, user);
 
 				if(!RegisterInprocServer(scope, dllPath, CLS_ContextMenu, APP_COMP_NAME))
@@ -564,6 +567,31 @@ namespace Nilesoft
 				SetString(HKEY_CURRENT_USER, HKLM_APPROVED, CLS_ContextMenu, APP_SIG);
 
 				Register32(scope, dllPath);
+
+				// Makes Explorer load shell.dll while it starts, so the taskbar
+				// hook and settings.preload run before the first right-click.
+				// Best effort: the menu works without it.
+				if(RegisterInprocServer(scope, dllPath, CLS_FolderExtensions, APP_COMP_NAME))
+				{
+					auto ok = SetString(HKEY_CURRENT_USER, HKLM_DRIVE_FolderExtensions, nullptr, APP_COMP_NAME);
+					if(ok)
+					{
+						HKEY key{};
+						ok = ERROR_SUCCESS == ::RegCreateKeyExW(HKEY_CURRENT_USER, HKLM_DRIVE_FolderExtensions, 0, nullptr,
+																REG_OPTION_NON_VOLATILE, KEY_SET_VALUE | view,
+																nullptr, &key, nullptr);
+						if(ok)
+						{
+							DWORD mask = 0xff;
+							ok = ERROR_SUCCESS == ::RegSetValueExW(key, L"DriveMask", 0, REG_DWORD,
+																   reinterpret_cast<const BYTE *>(&mask), sizeof(mask));
+							::RegCloseKey(key);
+						}
+					}
+					if(!ok)
+						RemoveRole(scope, CLS_FolderExtensions);
+				}
+
 				RegisterNss(scope);
 				return true;
 			}
@@ -613,8 +641,9 @@ namespace Nilesoft
 				ret += DeleteTree(Root(scope), ClsidKey(CLS_ContextMenu));
 				ret += RegisterContextMenuHandler(scope, false);
 				Unregister32(scope);
-				// Never written per user by this build, but an HKCU copy of
-				// either would shadow the machine one for this user.
+				// The folder extensions role is written per user (RegisterUser);
+				// the icon overlay never is, but an HKCU copy of it would shadow
+				// the machine one for this user.
 				RemoveRole(scope, CLS_IconOverlay);
 				RemoveRole(scope, CLS_FolderExtensions);
 				UnregisterNss(scope);
