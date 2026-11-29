@@ -418,30 +418,33 @@ HRESULT __stdcall CoCreateInstanceHook(REFCLSID rclsid, LPUNKNOWN pUnkOuter, DWO
 	auto is_local_server = (dwClsContext & CLSCTX_LOCAL_SERVER) != 0;
 	auto is_inproc_server = (dwClsContext & CLSCTX_INPROC_SERVER) != 0;
 
+	// Since KB5132061 (November 2026) Explorer also builds the Windows 11
+	// menu through {51668040-...}; declining only {86ca1aa0-...} no longer
+	// brings the classic menu back.
+	// Block the Windows 11 menu even before the config has loaded: Shell
+	// will load it when TrackPopupMenu runs. Without this, the first
+	// right-click after Explorer starts can show the Windows 11 menu if
+	// the config hasn't been parsed yet (#24).
+	if(!_initializer.Status.Disabled && (is_inproc_server || is_local_server) &&
+	   (rclsid == IID_FileExplorerContextMenu || rclsid == IID_FileExplorerContextMenu2))
+	{
+		auto process = true;
+		if(_initializer.cache && _initializer.cache->settings.priority)
+		{
+			Context context;
+			Object obj = context.Eval(_initializer.cache->settings.priority).move();
+			if(obj.is_number())
+				process = obj;
+		}
+		if(process)
+			return E_NOINTERFACE;
+	}
+
 	if(_initializer.cache && (is_inproc_server || is_local_server))
 	{
 		auto hr = E_NOINTERFACE; //CLASS_E_CLASSNOTAVAILABLE;
-		auto process = true;
 
-		// Since KB5132061 (November 2026) Explorer also builds the Windows 11
-		// menu through {51668040-...}; declining only {86ca1aa0-...} no longer
-		// brings the classic menu back.
-		if(rclsid == IID_FileExplorerContextMenu || rclsid == IID_FileExplorerContextMenu2 /*&& riid == {706461D1-AC5F-4730-BFE3-CAC6CAD5EF5E}*/)
-		{
-			if(_initializer.cache->settings.priority)
-			{
-				Context context;
-				Object obj = context.Eval(_initializer.cache->settings.priority).move();
-				if(obj.is_number())
-					process = obj;
-			}
-
-			if(process)
-				return hr;
-		}
-		else
-		{
-			/*auto xx = Guid(L"{f3d06e7c-1e45-4a26-847e-f9fcdee59be0}");
+		/*auto xx = Guid(L"{f3d06e7c-1e45-4a26-847e-f9fcdee59be0}");
 
 			if(xx.equals({riid,rclsid}))
 			{
@@ -471,7 +474,7 @@ HRESULT __stdcall CoCreateInstanceHook(REFCLSID rclsid, LPUNKNOWN pUnkOuter, DWO
 			}
 		*/
 			auto is_UWP = false;
-			process = false;
+			auto process = false;
 			/*
 			if(Guid(rclsid).equals(L"{E6950302-61F0-4FEB-97DB-855E30D4A991}"))
 			{
@@ -541,7 +544,6 @@ HRESULT __stdcall CoCreateInstanceHook(REFCLSID rclsid, LPUNKNOWN pUnkOuter, DWO
 					Warm::Created(rclsid, dwClsContext, static_cast<IUnknown *>(*ppv));
 				return hr;
 			}
-		}
 	}
 
 	return _CoCreateInstance.invoke(rclsid, pUnkOuter, dwClsContext, riid, ppv);
