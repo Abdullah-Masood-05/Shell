@@ -218,9 +218,12 @@ struct taskbar_t
 	inline static IComPtr<IUIAutomation> _IUIAutomation;
 	inline static auto wShell_TrayWnd = ::RegisterWindowMessageW(Windows::WC_Shell_TrayWnd);
 	inline static auto wShell_SecondaryTrayWnd = ::RegisterWindowMessageW(Windows::WC_Shell_SecondaryTrayWnd);
+	// Guards _window_taskbar: the hook thread started by hook_all(delay) and the taskbar threads both use it.
+	inline static std::mutex lock;
 
 	static bool hook(HWND hTaskbar, UINT_PTR id)
 	{
+		std::lock_guard<std::mutex> guard(lock);
 		Window window = Window::Find(Windows::WC_Composition_DesktopWindowContentBridge, hTaskbar);
 		if(window && !window.is_prop(UxSubclass))
 		{
@@ -254,6 +257,7 @@ struct taskbar_t
 
 	static void hook_all()
 	{
+		std::lock_guard<std::mutex> guard(lock);
 		::EnumWindows([](HWND hWnd, LPARAM)->BOOL {
 			auto atom = Window::Atom(hWnd);
 			if(atom == wShell_TrayWnd || atom == wShell_SecondaryTrayWnd)
@@ -275,20 +279,28 @@ struct taskbar_t
 		}, 0);
 	}
 
+	// A thread instead of SetTimer (#24): SetTimer needs a window owned by the calling
+	// thread, and Explorer's thread loading Shell at startup owns none (GetShellWindow()
+	// may still be NULL). Subclassing with SetWindowLongPtr works from any thread of the
+	// process. Retry for 15 seconds so a taskbar created later (second monitor) is hooked.
 	static void hook_all(uint32_t delay)
 	{
-		::SetTimer(::GetShellWindow(), 0, delay, [](HWND hWnd, UINT, UINT_PTR id, DWORD)
-		{						
-			static int atttempt = 0;
-			if(atttempt++ >= 10)
-				::KillTimer(hWnd, id);
-			
-			taskbar_t::hook_all();
-		});
+		std::thread([delay]()
+		{
+			::SetThreadDescription(::GetCurrentThread(), L"Nilesoft Shell taskbar hook");
+			if(delay)
+				::Sleep(delay);
+			for(int i = 0; i < 60; i++)
+			{
+				taskbar_t::hook_all();
+				::Sleep(250);
+			}
+		}).detach();
 	}
-	
+
 	static void unhook(HWND hWnd)
 	{
+		std::lock_guard<std::mutex> guard(lock);
 		for(auto &window : _window_taskbar)
 		{
 			if(window.first == hWnd)
@@ -302,6 +314,7 @@ struct taskbar_t
 	}
 	static void unhook_all()
 	{
+		std::lock_guard<std::mutex> guard(lock);
 		for(auto &window : _window_taskbar)
 		{
 			window.second.set_long(GWLP_WNDPROC, window.second.prop(UxSubclass));
@@ -1348,7 +1361,7 @@ BOOL APIENTRY DllMain(HINSTANCE hInstance, DWORD dwReason, LPVOID)
 						keyCLSID.Close();
 						*/
 
-						taskbar_t::hook_all(1000);
+						taskbar_t::hook_all(0);
 					}
 				}
 				else if(!iathook_NtUserTrackPopupMenuEx.install())
