@@ -457,6 +457,18 @@ void AppController::bindCallbacks()
             ShellExecuteW(nullptr, L"open", w.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
     });
     state.on_open_path([this](slint::SharedString path) { openPath(std::string(path.data(), path.size())); });
+    // Clear log: empties shell.log (the path Home already shows) and the list under it.
+    state.on_clear_log([this] {
+        const auto &st = ui_->global<AppState>();
+        std::string path(st.get_log_path());
+        if (path.empty())
+            return;
+        std::ofstream out(fs::path(widen(path)), std::ios::binary | std::ios::trunc);
+        if (!out)
+            return;
+        out.close();
+        st.set_diagnostics(std::make_shared<slint::VectorModel<Diagnostic>>(std::vector<Diagnostic>{}));
+    });
     state.on_reset_window_placement([this] { resetWindowPlacement(); });
     // The first-run dialog's callbacks are in OnboardingController.
     state.on_dismiss_toast([this] {

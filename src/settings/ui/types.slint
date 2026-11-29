@@ -137,6 +137,7 @@ export global AppState {
     callback mark-whats-new-seen();
     callback open-url(url: string);
     callback open-path(path: string);
+    callback clear-log();               // empties shell.log and the diagnostics list
     callback dismiss-onboarding();     // Skip setup / Esc: closes without saving the theme
     callback onboarding-theme(index: int); // 0 auto .. 4 black, staged like the Appearance page does
     callback finish-onboarding();      // saves a staged theme (checked by shell.exe), then closes

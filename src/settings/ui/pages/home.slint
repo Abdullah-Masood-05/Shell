@@ -353,6 +353,10 @@ export component HomePage inherits PageFrame {
             text: @tr("Open shell.log");
             activated => { AppState.open-path(AppState.log-path); }
         }
+        if AppState.log-path != "": Link {
+            text: @tr("Clear log");
+            activated => { AppState.clear-log(); }
+        }
     }
     Card {
         inner-padding: Tokens.s2;
