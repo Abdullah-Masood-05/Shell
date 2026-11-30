@@ -111,6 +111,7 @@
 { "imports/taskbar.nss", 0xf8bfe8fca601e025ull },
 { "imports/terminal.nss", 0x1897f7a70df8e7f7ull },
 { "imports/terminal.nss", 0x39bee1d0c5f65225ull },
+{ "imports/terminal.nss", 0x49c84fdbb4e0ccfdull },
 { "imports/terminal.nss", 0x5f5aad9fd00f4be3ull },
 { "imports/terminal.nss", 0x72da9006501593d2ull },
 { "imports/terminal.nss", 0x7a051b1c755270e3ull },
