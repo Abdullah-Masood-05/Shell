@@ -132,6 +132,10 @@ void BehaviorController::bindCallbacks()
             return;
         if (std::string_view(fieldDefs()[size_t(i)].key) == "settings.showdelay")
             setShowDelay(i, on);
+        else if (std::string_view(fieldDefs()[size_t(i)].key) == "settings.priority")
+            // A number for the core (Main.cpp reads it only when it is one) and the schema;
+            // "false" here was refused with "a number is expected" and the toggle stuck on.
+            apply(i, on ? "1" : "0");
         else
             apply(i, on ? "true" : "false");
     });
