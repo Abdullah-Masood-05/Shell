@@ -50,6 +50,7 @@ Nilesoft Shell Pro is not on winget, Scoop, Chocolatey or any other package mana
 - **Faster right-clicks, if you want them.** Two optional settings on the Behavior page get Windows' menus ready when File Explorer starts and keep other apps' menu items loaded. Both are off until you turn them on.
 - **The What's New page is translated** into Simplified Chinese, Traditional Chinese, Spanish and Arabic.
 - **Settings app polish:** no black box around a sidebar item you click, a bigger window on a new install, and a Reset window size and position button in Preferences.
+- **Fixes:** the Windows 11 taskbar right after you sign in, *Register for you* setups, the PowerShell 7 icon from the Microsoft Store, and the switch for the Windows 11 menu on the Behavior page.
 
 ## What's new in 2.3.1
 
