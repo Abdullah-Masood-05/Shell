@@ -5,6 +5,7 @@
 #include "Tr.h"
 
 #include "nss/Literal.h"
+#include "nss/Text.h"
 
 #include <windows.h>
 
@@ -1430,7 +1431,7 @@ ParseResult parse(std::string_view text, const Env &env)
             }
         }
         // A line the page didn't write: kept as it is.
-        r.warnings.push_back(nsp::trf("line {}: {}", i + 1, line.substr(0, 60)));
+        r.warnings.push_back(nsp::trf("line {}: {}", i + 1, nss::clip(line, 60, 60, "")));
         keep(i);
         pending.reset();
     }

@@ -531,9 +531,7 @@ static void readLevel(const nss::NssDocument &doc, const std::vector<nss::Node> 
              d.menuKind != nss::MenuKind::Separator)) {
             if (d.kind == nss::NodeKind::Import && !d.enabled)
                 continue;
-            auto line = std::string(doc.slice(d.span));
-            if (line.size() > 60)
-                line = line.substr(0, 57) + "...";
+            auto line = nss::clip(doc.slice(d.span), 60, 57);
             warnings.push_back(nsp::trf("line {}: {}", d.line, line));
             continue; // kept: part of the text before the next entry
         }
@@ -608,9 +606,7 @@ std::string summary(const Node &n)
             c = c.substr(slash + 1);
         out += (out.empty() ? "" : " · ") + c;
     }
-    if (out.size() > 80)
-        out = out.substr(0, 77) + "...";
-    return out;
+    return nss::clip(out, 80, 77);
 }
 
 } // namespace menus

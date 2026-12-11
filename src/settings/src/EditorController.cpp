@@ -724,7 +724,7 @@ void EditorController::runCheck()
             st.set_error_count(errors);
             if (!outcome.ran) {
                 st.set_check_state("failed");
-                setCheckText([failure = outcome.failure.substr(0, 200)] {
+                setCheckText([failure = nss::clip(outcome.failure, 200, 200, "")] {
                     return nsp::trf("The check couldn't run: {}", failure);
                 });
             } else if (errors > 0) {

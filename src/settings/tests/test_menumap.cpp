@@ -839,3 +839,29 @@ TEST_CASE("menu map: only the app's own pos= line counts as its place for a Wind
     CHECK_FALSE(isOwnPosLine(props, head + "top"));
     CHECK_FALSE(isOwnPosLine("", head + "top)"));
 }
+
+// Issue #28: "Menu with: ..." cut a Russian title at byte 20, inside a letter, and the UI
+// library stopped the app on the broken text.
+TEST_CASE("menu map: long titles are cut between characters")
+{
+    // "Параметры панели задачи": 23 letters, 44 bytes; byte 20 is inside a letter.
+    const std::string ru = "\xD0\x9F\xD0\xB0\xD1\x80\xD0\xB0\xD0\xBC\xD0\xB5\xD1\x82\xD1\x80\xD1\x8B "
+                           "\xD0\xBF\xD0\xB0\xD0\xBD\xD0\xB5\xD0\xBB\xD0\xB8 "
+                           "\xD0\xB7\xD0\xB0\xD0\xB4\xD0\xB0\xD1\x87\xD0\xB8";
+    const auto cut = nss::clip(ru, 22, 20);
+    CHECK(cut == ru.substr(0, 38) + "..."); // "Параметры панели зад..."
+    CHECK(nss::validUtf8(cut) == cut);
+    CHECK(nss::clip(ru, 23, 20) == ru);
+    CHECK(nss::clip("short", 22, 20) == "short");
+    CHECK(nss::clip("abcdef", 4, 4, "") == "abcd");
+
+    // Japanese: three bytes a letter.
+    const std::string ja = "\xE3\x82\xBF\xE3\x82\xB9\xE3\x82\xAF\xE3\x83\x90\xE3\x83\xBC";
+    CHECK(nss::clip(ja, 3, 2) == "\xE3\x82\xBF\xE3\x82\xB9...");
+
+    CHECK(nss::validUtf8("ok \xD0\x9F") == "ok \xD0\x9F");
+    CHECK(nss::validUtf8("cut \xD0") == "cut \xEF\xBF\xBD");
+    CHECK(nss::validUtf8("\xED\xA0\x80x") == "\xEF\xBF\xBD\xEF\xBF\xBD\xEF\xBF\xBDx"); // lone surrogate (WTF-8)
+    CHECK(nss::validUtf8("\xC0\xAF") == "\xEF\xBF\xBD\xEF\xBF\xBD");
+    CHECK(nss::validUtf8("\xF0\x9F\x8E\x89") == "\xF0\x9F\x8E\x89");
+}

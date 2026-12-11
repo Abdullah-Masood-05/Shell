@@ -351,4 +351,49 @@ namespace nss
 		auto s = narrow(p);
 		return toLower(s);
 	}
+
+	std::string clip(std::string_view utf8, size_t maxChars, size_t keepChars, std::string_view more)
+	{
+		size_t chars = 0, keepEnd = utf8.size();
+		for(size_t i = 0; i < utf8.size(); i++)
+			if((static_cast<unsigned char>(utf8[i]) & 0xC0) != 0x80) {
+				if(chars == keepChars) keepEnd = i;
+				chars++;
+			}
+		if(chars <= maxChars)
+			return std::string(utf8);
+		return std::string(utf8.substr(0, keepEnd)) + std::string(more);
+	}
+
+	std::string validUtf8(std::string_view s)
+	{
+		std::string out;
+		out.reserve(s.size());
+		auto cont = [&](size_t i) { return i < s.size() && (static_cast<unsigned char>(s[i]) & 0xC0) == 0x80; };
+		for(size_t i = 0; i < s.size();) {
+			const unsigned char c = static_cast<unsigned char>(s[i]);
+			size_t n = 0;
+			if(c < 0x80) n = 1;
+			else if(c >= 0xC2 && c <= 0xDF) n = cont(i + 1) ? 2 : 0;
+			else if(c >= 0xE0 && c <= 0xEF) {
+				const unsigned char d = i + 1 < s.size() ? static_cast<unsigned char>(s[i + 1]) : 0;
+				const bool ok2 = c == 0xE0 ? (d >= 0xA0 && d <= 0xBF) : c == 0xED ? (d >= 0x80 && d <= 0x9F) : cont(i + 1);
+				n = ok2 && cont(i + 2) ? 3 : 0;
+			}
+			else if(c >= 0xF0 && c <= 0xF4) {
+				const unsigned char d = i + 1 < s.size() ? static_cast<unsigned char>(s[i + 1]) : 0;
+				const bool ok2 = c == 0xF0 ? (d >= 0x90 && d <= 0xBF) : c == 0xF4 ? (d >= 0x80 && d <= 0x8F) : cont(i + 1);
+				n = ok2 && cont(i + 2) && cont(i + 3) ? 4 : 0;
+			}
+			if(n) {
+				out.append(s.substr(i, n));
+				i += n;
+			}
+			else {
+				out += "\xEF\xBF\xBD";
+				i++;
+			}
+		}
+		return out;
+	}
 }

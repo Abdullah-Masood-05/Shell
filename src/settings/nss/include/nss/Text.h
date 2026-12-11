@@ -72,4 +72,12 @@ namespace nss
 	bool iequals(std::string_view a, std::string_view b);
 	std::string_view trim(std::string_view s);
 	std::string pathKey(const std::filesystem::path &path);  // normalized, lower-case, for comparisons
+
+	// Text longer than maxChars characters (not bytes): its first keepChars characters
+	// and `more`. A byte cut could split a character, and the UI library stops the app
+	// on text that isn't valid UTF-8 (issue #28).
+	std::string clip(std::string_view utf8, size_t maxChars, size_t keepChars, std::string_view more = "...");
+	// The text with anything that isn't valid UTF-8 (a split character, a lone surrogate
+	// kept as WTF-8) shown as U+FFFD, so it can go to the UI.
+	std::string validUtf8(std::string_view s);
 }

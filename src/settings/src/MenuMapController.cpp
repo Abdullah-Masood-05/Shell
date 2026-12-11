@@ -28,7 +28,8 @@ using menumap::Origin;
 
 namespace {
 
-slint::SharedString ss(std::string_view s) { return slint::SharedString(s); }
+// The page shows titles from shell.exe and your files: never text the UI would stop on.
+slint::SharedString ss(std::string_view s) { return slint::SharedString(nss::validUtf8(s)); }
 std::string str(const slint::SharedString &s) { return std::string(s.data(), s.size()); }
 
 // The list's groups: 0 your items in this menu, 1 Windows' and programs' items,
@@ -74,11 +75,8 @@ std::string nodeTitle(const Node &n)
         auto titles = menumap::childTitles(n, 3, &more);
         if (!titles.empty()) {
             std::string joined;
-            for (auto t : titles) {
-                if (t.size() > 22)
-                    t = t.substr(0, 20) + "...";
-                joined += (joined.empty() ? "" : ", ") + t;
-            }
+            for (const auto &t : titles)
+                joined += (joined.empty() ? "" : ", ") + nss::clip(t, 22, 20);
             return nsp::trf("Menu with: {}", joined + (more ? "..." : ""));
         }
         return nsp::tr("(menu with no title)");
