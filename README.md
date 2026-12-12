@@ -44,6 +44,12 @@
 
 Nilesoft Shell Pro is not on winget, Scoop, Chocolatey or any other package manager yet. The packages there install the original Nilesoft Shell.
 
+## What's new in 2.3.3
+
+- **Clear log** on the app's Home page, next to *Open shell.log*.
+- **Fix:** the Menu map's Taskbar tab no longer closes the app on Windows in Russian, Japanese and other non-Latin languages.
+- **Ready for the move:** the project is moving to its own GitHub organization, [NilesoftShellPro](https://github.com/NilesoftShellPro). Update to 2.3.3 so the app keeps finding updates after the move.
+
 ## What's new in 2.3.2
 
 - **PowerShell 7 in the Terminal menu** when it is installed. Press Shift or right-click it to run it as administrator.
