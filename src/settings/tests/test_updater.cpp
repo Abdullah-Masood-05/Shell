@@ -236,6 +236,9 @@ TEST_CASE("updater: download URL allow-list")
              "https://github.com/Abdullah-Masood-05/Shell/releases/download/v2.0.1/setup-x64.msi",
              "https://GitHub.com/abdullah-masood-05/shell/releases/download/v2.0.1/SHA256SUMS.txt",
              "https://github.com:443/Abdullah-Masood-05/Shell/releases/download/v2.0.1/setup-x64.msi",
+             // The organization the project moves to.
+             "https://github.com/NilesoftShellPro/Shell/releases/download/v2.3.3/setup-x64.msi",
+             "https://github.com/nilesoftshellpro/shell/releases/download/v2.3.3/SHA256SUMS.txt",
              "https://objects.githubusercontent.com/github-production-release-asset-2e65be/1/2?X-Amz-Algorithm=a",
              "https://release-assets.githubusercontent.com/github-production-release-asset/1/2?sp=r&sv=2018",
          })
@@ -245,6 +248,9 @@ TEST_CASE("updater: download URL allow-list")
              "https://github.com/someone-else/Shell/releases/download/v2.0.1/setup-x64.msi",
              "https://github.com/Abdullah-Masood-05/Shell/archive/refs/tags/v2.0.1.zip",
              "https://github.com/Abdullah-Masood-05/Shell/releases/download/",
+             "https://github.com/NilesoftShellPro/Shell/releases/download/",
+             "https://github.com/NilesoftShellPro/Other/releases/download/v1/x.msi",
+             "https://github.com/NilesoftShellPro/Shell/releases/download/../../../evil/x.msi",
              "https://github.com/Abdullah-Masood-05/Shell/releases/download/../../../evil/x.msi",
              "https://github.com.evil.example/Abdullah-Masood-05/Shell/releases/download/v1/x.msi",
              "https://evil.example/objects.githubusercontent.com/x",
@@ -386,8 +392,9 @@ TEST_CASE("updater: live GitHub API (UPDATER_LIVE_TEST=1)")
     REQUIRE_MESSAGE(feed.ok, feed.error);
     MESSAGE("releases: " << feed.releases.size());
     const Release *v200 = nullptr;
+    // The newest stable release (the feed has the 20 newest).
     for (const auto &r : feed.releases)
-        if (r.tag == "v2.0.0")
+        if (!v200 && !r.draft && !r.prerelease)
             v200 = &r;
     REQUIRE(v200);
     CHECK(!v200->draft);

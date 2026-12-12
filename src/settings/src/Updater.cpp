@@ -188,7 +188,7 @@ HttpResult perform(const std::string &startUrl, const Sink &sink, const Progress
     };
 
     static const std::wstring agent = L"NilesoftShellPro/" + widen(SETTINGS_VERSION) +
-                                      L" (+https://github.com/Abdullah-Masood-05/Shell)";
+                                      L" (+https://github.com/NilesoftShellPro/Shell)";
     InetHandle session(WinHttpOpen(agent.c_str(), WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME,
                                    WINHTTP_NO_PROXY_BYPASS, 0));
     if (!session)
@@ -766,9 +766,13 @@ bool isAllowedDownloadUrl(std::string_view url)
     std::string_view pathOnly;
     if (!splitHttpsUrl(url, host, pathOnly))
         return false;
-    if (host == "github.com")
-        return startsWithI(pathOnly, "/Abdullah-Masood-05/Shell/releases/download/") &&
-               pathOnly.size() > std::string_view("/Abdullah-Masood-05/Shell/releases/download/").size();
+    if (host == "github.com") {
+        for (std::string_view prefix : { std::string_view("/NilesoftShellPro/Shell/releases/download/"),
+                                         std::string_view("/Abdullah-Masood-05/Shell/releases/download/") })
+            if (startsWithI(pathOnly, prefix) && pathOnly.size() > prefix.size())
+                return true;
+        return false;
+    }
     return host == "objects.githubusercontent.com" || host == "release-assets.githubusercontent.com";
 }
 
@@ -845,6 +849,9 @@ FeedResult fetchReleases(const std::wstring &feed)
     std::string body;
     if (feed.empty() || feed.rfind(L"https://", 0) == 0 || feed.rfind(L"HTTPS://", 0) == 0) {
         auto res = httpGet(feed.empty() ? std::string(kReleasesUrl) : narrow(feed));
+        // Before the project's move to the organization: the old address.
+        if (feed.empty() && !res.ok && res.status == 404)
+            res = httpGet(kOldReleasesUrl);
         if (!res.ok) {
             r.error = res.error;
             r.offline = res.offline;

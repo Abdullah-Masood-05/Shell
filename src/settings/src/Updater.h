@@ -18,7 +18,11 @@
 
 namespace updater {
 
-inline constexpr const char *kReleasesUrl = "https://api.github.com/repos/Abdullah-Masood-05/Shell/releases?per_page=20";
+// The project moves to the NilesoftShellPro organization. Its releases are asked for there
+// first; until the move that answers 404, and the old address is asked instead. GitHub's
+// redirect from the old address isn't followed (httpGet takes no redirects for the feed).
+inline constexpr const char *kReleasesUrl = "https://api.github.com/repos/NilesoftShellPro/Shell/releases?per_page=20";
+inline constexpr const char *kOldReleasesUrl = "https://api.github.com/repos/Abdullah-Masood-05/Shell/releases?per_page=20";
 inline constexpr const char *kSumsName = "SHA256SUMS.txt";
 
 // A semantic version: 2.0.1, 2.0.1-beta.1 (a leading "v" and "+build" are ignored).
@@ -161,7 +165,8 @@ struct ManifestResult
 // Downloads update.json and checks it against SHA256SUMS.txt (both small, into memory).
 ManifestResult fetchManifest(const Release &release, bool allowLocal = false);
 
-// Release downloads only: github.com/Abdullah-Masood-05/Shell/releases/download/... and
+// Release downloads only: github.com/NilesoftShellPro/Shell/releases/download/... (or the
+// project's old address, github.com/Abdullah-Masood-05/Shell/releases/download/...) and
 // the hosts GitHub redirects them to. https only.
 bool isAllowedDownloadUrl(std::string_view url);
 
