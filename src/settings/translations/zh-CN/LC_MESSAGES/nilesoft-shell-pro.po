@@ -4076,7 +4076,7 @@ msgstr "{}：你的副本与新版本"
 msgid "Red lines are only in your copy. Green lines are in the new version."
 msgstr "红色行只在你的副本中，绿色行是新版本中的内容。"
 
-#: src/ConfigUpdateController.cpp:235 src/Updater.cpp:886
+#: src/ConfigUpdateController.cpp:235 src/Updater.cpp:893
 msgid "Couldn't read {}."
 msgstr "无法读取 {}。"
 
@@ -5861,7 +5861,7 @@ msgstr "无法检查更新：{}"
 msgid "This release has no download for this kind of install. Get it from the release page."
 msgstr "此版本没有适用于当前安装类型的下载文件。请从发布页面下载。"
 
-#: src/UpdateController.cpp:764 src/Updater.cpp:1209
+#: src/UpdateController.cpp:764 src/Updater.cpp:1216
 msgid "Couldn't find %LOCALAPPDATA%."
 msgstr "找不到 %LOCALAPPDATA%。"
 
@@ -5945,139 +5945,139 @@ msgstr "GitHub：{}"
 msgid "The list of releases couldn't be read."
 msgstr "无法读取发布版本列表。"
 
-#: src/Updater.cpp:799
+#: src/Updater.cpp:803
 msgid "The download address is not a release of Nilesoft Shell Pro: {}"
 msgstr "下载地址不是 Nilesoft Shell Pro 的发布版本：{}"
 
-#: src/Updater.cpp:806 src/Updater.cpp:819 src/Updater.cpp:1273
+#: src/Updater.cpp:810 src/Updater.cpp:823 src/Updater.cpp:1280
 msgid "Couldn't write {}."
 msgstr "无法写入 {}。"
 
-#: src/Updater.cpp:827
+#: src/Updater.cpp:831
 msgid "Couldn't save {}."
 msgstr "无法保存 {}。"
 
-#: src/Updater.cpp:858
+#: src/Updater.cpp:865
 msgid "NSP_UPDATE_FEED: couldn't read {}."
 msgstr "NSP_UPDATE_FEED：无法读取 {}。"
 
-#: src/Updater.cpp:892
+#: src/Updater.cpp:899
 msgid "{} is not served from this project's releases."
 msgstr "{} 不是来自本项目的发布版本。"
 
-#: src/Updater.cpp:897
+#: src/Updater.cpp:904
 msgid "Couldn't download {}: {}"
 msgstr "无法下载 {}：{}"
 
-#: src/Updater.cpp:916 src/Updater.cpp:957
+#: src/Updater.cpp:923 src/Updater.cpp:964
 msgid "This release has no SHA256SUMS.txt, so the download can't be verified."
 msgstr "此发布版本没有 SHA256SUMS.txt，因此无法验证下载内容。"
 
-#: src/Updater.cpp:925 src/Updater.cpp:974
+#: src/Updater.cpp:932 src/Updater.cpp:981
 msgid "SHA256SUMS.txt has no entry for {}."
 msgstr "SHA256SUMS.txt 中没有 {} 的条目。"
 
-#: src/Updater.cpp:929
+#: src/Updater.cpp:936
 msgid "update.json doesn't match SHA256SUMS.txt."
 msgstr "update.json 与 SHA256SUMS.txt 不符。"
 
-#: src/Updater.cpp:939
+#: src/Updater.cpp:946
 msgid "update.json is for another version."
 msgstr "update.json 属于另一个版本。"
 
-#: src/Updater.cpp:952
+#: src/Updater.cpp:959
 msgid "The release lists an asset with an unusable name."
 msgstr "该发布版本中有一个文件的名称不可用。"
 
-#: src/Updater.cpp:963 src/Updater.cpp:1252
+#: src/Updater.cpp:970 src/Updater.cpp:1259
 msgid "Couldn't create {}."
 msgstr "无法创建 {}。"
 
-#: src/Updater.cpp:987
+#: src/Updater.cpp:994
 msgid "Couldn't copy {}."
 msgstr "无法复制 {}。"
 
-#: src/Updater.cpp:996
+#: src/Updater.cpp:1003
 msgid "The download failed: {}"
 msgstr "下载失败：{}"
 
-#: src/Updater.cpp:1004
+#: src/Updater.cpp:1011
 msgid "nothing"
 msgstr "空"
 
-#: src/Updater.cpp:1005
+#: src/Updater.cpp:1012
 msgid "The download doesn't match SHA256SUMS.txt, so it was deleted. Expected {}…, got {}."
 msgstr "下载内容与 SHA256SUMS.txt 不符，已被删除。应为 {}…，实际为 {}。"
 
-#: src/Updater.cpp:1020
+#: src/Updater.cpp:1027
 msgid "The staging folder is not empty."
 msgstr "暂存文件夹不是空的。"
 
-#: src/Updater.cpp:1027
+#: src/Updater.cpp:1034
 msgid "tar.exe (part of Windows 10 and later) was not found."
 msgstr "找不到 tar.exe（Windows 10 及更高版本自带）。"
 
-#: src/Updater.cpp:1035
+#: src/Updater.cpp:1042
 msgid "Couldn't start tar.exe: {}."
 msgstr "无法启动 tar.exe：{}。"
 
-#: src/Updater.cpp:1047
+#: src/Updater.cpp:1054
 msgid "The zip couldn't be extracted (tar.exe exit code {})."
 msgstr "无法解压 zip 文件（tar.exe 退出代码 {}）。"
 
-#: src/Updater.cpp:1055
+#: src/Updater.cpp:1062
 msgid "The zip contains a link, which an update never does."
 msgstr "zip 文件中包含链接，而正常的更新不会包含链接。"
 
-#: src/Updater.cpp:1060
+#: src/Updater.cpp:1067
 msgid "The zip contains a file outside its folder."
 msgstr "zip 文件中有文件位于解压文件夹之外。"
 
-#: src/Updater.cpp:1105
+#: src/Updater.cpp:1112
 msgid "The update doesn't contain NilesoftShellPro.exe and shell.dll."
 msgstr "更新中不包含 NilesoftShellPro.exe 和 shell.dll。"
 
-#: src/Updater.cpp:1109
+#: src/Updater.cpp:1116
 msgid "The install folder {} doesn't exist."
 msgstr "安装文件夹 {} 不存在。"
 
-#: src/Updater.cpp:1119 src/Updater.cpp:1223
+#: src/Updater.cpp:1126 src/Updater.cpp:1230
 msgid "Couldn't read the update's files."
 msgstr "无法读取更新文件。"
 
-#: src/Updater.cpp:1161
+#: src/Updater.cpp:1168
 msgid "Couldn't replace {}: {}."
 msgstr "无法替换 {}：{}。"
 
-#: src/Updater.cpp:1171 src/Updater.cpp:1264
+#: src/Updater.cpp:1178 src/Updater.cpp:1271
 msgid "Couldn't write {}: {}."
 msgstr "无法写入 {}：{}。"
 
-#: src/Updater.cpp:1205
+#: src/Updater.cpp:1212
 msgid "This release has no app package."
 msgstr "此发布版本没有应用包。"
 
-#: src/Updater.cpp:1229
+#: src/Updater.cpp:1236
 msgid "The app package has no {}."
 msgstr "应用包中没有 {}。"
 
-#: src/Updater.cpp:1233
+#: src/Updater.cpp:1240
 msgid "{} in the app package doesn't match update.json."
 msgstr "应用包中的 {} 与 update.json 不符。"
 
-#: src/Updater.cpp:1241
+#: src/Updater.cpp:1248
 msgid "The app package has a file update.json doesn't list: {}."
 msgstr "应用包中有一个 update.json 未列出的文件：{}。"
 
-#: src/Updater.cpp:1266
+#: src/Updater.cpp:1273
 msgid "{} was not written correctly."
 msgstr "{} 未正确写入。"
 
-#: src/Updater.cpp:1280
+#: src/Updater.cpp:1287
 msgid "Couldn't replace {}."
 msgstr "无法替换 {}。"
 
-#: src/Updater.cpp:1296
+#: src/Updater.cpp:1303
 msgid "Couldn't create {}: {}."
 msgstr "无法创建 {}：{}。"
 
@@ -6173,8 +6173,38 @@ msgstr "设置为桌面背景"
 msgid "Restore previous versions"
 msgstr "还原以前的版本"
 
+#~ msgid "Move to {}, at the top"
+#~ msgstr "移到 {} 顶部"
+
+#~ msgid "Move to the bottom"
+#~ msgstr "移到底部"
+
+#~ msgid "Managed by the app"
+#~ msgstr "由本应用管理"
+
+#~ msgid "When the app starts, at most once a day."
+#~ msgstr "在应用启动时检查，每天最多一次。"
+
+#~ msgid "Shown for a {} file."
+#~ msgstr "显示的是 {} 文件的菜单。"
+
+#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
+#~ msgstr "标注“作者：RubicBG”的扩展功能来自他在 GitHub 上的合集。只有在你打开开关时才会下载，并且只有与本应用检查过的版本完全一致时才会使用。"
+
 #~ msgid "Each module is an import line in shell.nss. Turning one off comments the line out."
 #~ msgstr "每个模块对应 shell.nss 中的一行 import。关闭模块会将该行注释掉。"
+
+#~ msgid "Downloading the snippet…"
+#~ msgstr "正在下载扩展功能…"
+
+#~ msgid "on the edit"
+#~ msgstr "在编辑框中"
+
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt 并非来自本项目的发布版本。"
+
+#~ msgid "Add a separator {}"
+#~ msgstr "添加分隔线（{}）"
 
 #~ msgid "Move to position {}"
 #~ msgstr "移到第 {} 个位置"
@@ -6182,131 +6212,23 @@ msgstr "还原以前的版本"
 #~ msgid "{} can't be downloaded from this address."
 #~ msgstr "无法从此地址下载 {}。"
 
-#~ msgid "The snippets by RubicBG come from his collection on GitHub. One is downloaded only when you turn it on, and only if it matches the version this app was checked with."
-#~ msgstr "标注“作者：RubicBG”的扩展功能来自他在 GitHub 上的合集。只有在你打开开关时才会下载，并且只有与本应用检查过的版本完全一致时才会使用。"
+#~ msgid "Change command"
+#~ msgstr "更改命令"
 
-#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
-#~ msgstr "更新会在后台下载并验证；由你决定何时重启。MSI 安装仍需确认一次管理员提示。"
+#~ msgid "Show a shortcut"
+#~ msgstr "显示快捷键"
 
-#~ msgid "Imported from {}."
-#~ msgstr "从 {} 导入。"
+#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
+#~ msgstr "文件中有 {} 条语句不是菜单或菜单项，保存时将被丢弃。第一条：{}"
 
-#~ msgid "Items matching an expression"
-#~ msgstr "与表达式匹配的项"
-
-#~ msgid "RubicBG's snippet collection"
-#~ msgstr "RubicBG 的扩展功能合集"
+#~ msgid "Change visibility"
+#~ msgstr "更改可见性"
 
 #~ msgid "Couldn't download SHA256SUMS.txt: {}"
 #~ msgstr "无法下载 SHA256SUMS.txt：{}"
 
-#~ msgid "on the start"
-#~ msgstr "在“开始”菜单中"
-
-#~ msgid "Add a separator {}"
-#~ msgstr "添加分隔线（{}）"
-
-#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
-#~ msgstr "无法下载扩展功能。请检查网络连接，然后重试。"
-
-#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
-#~ msgstr "开启或关闭内置菜单，以及隐藏、移动或重命名 Windows 自带菜单项的规则。"
-
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "{} 随 Shell 一起提供。在这里更改后，更新会保留你的副本，并提供与新版本比较的选项。"
-
-#~ msgid "The file doesn't start with the generated header."
-#~ msgstr "文件开头不是自动生成的文件头。"
-
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "无法预览（{}）。以下是此扩展功能的代码。"
-
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "此扩展功能不会添加自己的菜单项：它会更改或隐藏其他菜单项，或在其他位置起作用。以下是它的代码。"
-
-#~ msgid "multiple selection"
-#~ msgstr "多选"
-
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "你的改动已保留。你可以将文件与新版本比较，或改用新版本。改用前会先把你的副本保存到“备份”中。"
-
-#~ msgid "Add separators"
-#~ msgstr "添加分隔线"
-
-#~ msgid "Rename to {}"
-#~ msgstr "重命名为 {}"
-
-#~ msgid "Add a separator before"
-#~ msgstr "在前面添加分隔线"
-
-#~ msgid "{} isn't downloaded yet."
-#~ msgstr "{} 尚未下载。"
-
-#~ msgid "Move to {}, position {}"
-#~ msgstr "移到 {} 的第 {} 个位置"
-
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "“自动”跟随 Windows 显示语言（当前为 {}）。更改后立即生效。"
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "扩展功能添加的菜单项以蓝色标出；灰色的菜单项是菜单中原有的。"
-
-#~ msgid "Couldn't turn on {}"
-#~ msgstr "无法开启“{}”"
-
-#~ msgid "When the app starts, at most once a day."
-#~ msgstr "在应用启动时检查，每天最多一次。"
-
-#~ msgid "Move to {}"
-#~ msgstr "移到 {}"
-
-#~ msgid "No preview: the snippet couldn't be downloaded. {}"
-#~ msgstr "无法预览：未能下载此扩展功能。{}"
-
-#~ msgid "Change command"
-#~ msgstr "更改命令"
-
-#~ msgid "Shown for a {} file."
-#~ msgstr "显示的是 {} 文件的菜单。"
-
-#~ msgid "Managed by the app"
-#~ msgstr "由本应用管理"
-
-#~ msgid "Change state"
-#~ msgstr "更改状态"
-
-#~ msgid "Downloading the code…"
-#~ msgstr "正在下载代码…"
-
-#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
-#~ msgstr "下载的文件不是本应用检查过的版本，因此未使用。"
-
-#~ msgid "Move to the top"
-#~ msgstr "移到顶部"
-
-#~ msgid "Add a separator after"
-#~ msgstr "在后面添加分隔线"
-
-#~ msgid "The file has a syntax problem at line {}: {}"
-#~ msgstr "文件第 {} 行存在语法问题：{}"
-
-#~ msgid "Move to {}, at the top"
-#~ msgstr "移到 {} 顶部"
-
-#~ msgid "Move to the bottom"
-#~ msgstr "移到底部"
-
-#~ msgid "No visible change"
-#~ msgstr "无可见更改"
-
-#~ msgid "Add a tip"
-#~ msgstr "添加提示"
-
-#~ msgid "Couldn't download the snippet: {}"
-#~ msgstr "无法下载扩展功能：{}"
-
-#~ msgid "Move to {}, at the bottom"
-#~ msgstr "移到 {} 底部"
+#~ msgid "Program (.exe)"
+#~ msgstr "程序 (.exe)"
 
 #~ msgid "{} line(s) of the file weren't written by this page and will be replaced on save. First: {}"
 #~ msgstr "文件中有 {} 行不是由此页面写入的，保存时将被替换。第一行：{}"
@@ -6314,41 +6236,119 @@ msgstr "还原以前的版本"
 #~ msgid "(set when the menu opens)"
 #~ msgstr "（打开菜单时确定）"
 
-#~ msgid "Program (.exe)"
-#~ msgstr "程序 (.exe)"
+#~ msgid "on the start"
+#~ msgstr "在“开始”菜单中"
 
-#~ msgid "To move one of your items, use Edit code or the Menu Builder."
-#~ msgstr "要移动你自己的菜单项，请使用“编辑代码”或“自定义菜单”。"
+#~ msgid "Add separators"
+#~ msgstr "添加分隔线"
 
-#~ msgid "Move to {}, at the middle"
-#~ msgstr "移到 {} 中间"
+#~ msgid "The downloaded file isn't the version this app checked, so it wasn't used."
+#~ msgstr "下载的文件不是本应用检查过的版本，因此未使用。"
+
+#~ msgid "No preview: the snippet couldn't be downloaded. {}"
+#~ msgstr "无法预览：未能下载此扩展功能。{}"
+
+#~ msgid "Downloading the code…"
+#~ msgstr "正在下载代码…"
+
+#~ msgid "Imported from {}."
+#~ msgstr "从 {} 导入。"
+
+#~ msgid "Couldn't download the snippet. Check your internet connection and try again."
+#~ msgstr "无法下载扩展功能。请检查网络连接，然后重试。"
+
+#~ msgid "The file has a syntax problem at line {}: {}"
+#~ msgstr "文件第 {} 行存在语法问题：{}"
+
+#~ msgid "Move to {}"
+#~ msgstr "移到 {}"
+
+#~ msgid "Rename to {}"
+#~ msgstr "重命名为 {}"
+
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "“自动”跟随 Windows 显示语言（当前为 {}）。更改后立即生效。"
+
+#~ msgid "Move to {}, position {}"
+#~ msgstr "移到 {} 的第 {} 个位置"
+
+#~ msgid "Move to {}, at the bottom"
+#~ msgstr "移到 {} 底部"
+
+#~ msgid "RubicBG's snippet collection"
+#~ msgstr "RubicBG 的扩展功能合集"
+
+#~ msgid "Items matching an expression"
+#~ msgstr "与表达式匹配的项"
 
 #~ msgid "Move to the middle"
 #~ msgstr "移到中间"
 
-#~ msgid "Change visibility"
-#~ msgstr "更改可见性"
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "你的改动已保留。你可以将文件与新版本比较，或改用新版本。改用前会先把你的副本保存到“备份”中。"
 
-#~ msgid "no selection"
-#~ msgstr "未选择"
+#~ msgid "Couldn't download the snippet: {}"
+#~ msgstr "无法下载扩展功能：{}"
+
+#~ msgid "multiple selection"
+#~ msgstr "多选"
+
+#~ msgid "{} isn't downloaded yet."
+#~ msgstr "{} 尚未下载。"
 
 #~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
 #~ msgstr "你在“菜单地图”页面隐藏、重命名或移动的 Windows 菜单项。"
 
-#~ msgid "on the edit"
-#~ msgstr "在编辑框中"
+#~ msgid "Move to the top"
+#~ msgstr "移到顶部"
 
-#~ msgid "Show a shortcut"
-#~ msgstr "显示快捷键"
+#~ msgid "Turn the bundled menus on or off, and the rules that hide, move or rename Windows' own items."
+#~ msgstr "开启或关闭内置菜单，以及隐藏、移动或重命名 Windows 自带菜单项的规则。"
 
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt 并非来自本项目的发布版本。"
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "扩展功能添加的菜单项以蓝色标出；灰色的菜单项是菜单中原有的。"
+
+#~ msgid "No visible change"
+#~ msgstr "无可见更改"
+
+#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
+#~ msgstr "更新会在后台下载并验证；由你决定何时重启。MSI 安装仍需确认一次管理员提示。"
+
+#~ msgid "Move to {}, at the middle"
+#~ msgstr "移到 {} 中间"
+
+#~ msgid "Change state"
+#~ msgstr "更改状态"
+
+#~ msgid "Add a separator before"
+#~ msgstr "在前面添加分隔线"
+
+#~ msgid "To move one of your items, use Edit code or the Menu Builder."
+#~ msgstr "要移动你自己的菜单项，请使用“编辑代码”或“自定义菜单”。"
 
 #~ msgid "Disable"
 #~ msgstr "禁用"
 
-#~ msgid "{} statement(s) in the file aren't menus or items and will be dropped on save. First: {}"
-#~ msgstr "文件中有 {} 条语句不是菜单或菜单项，保存时将被丢弃。第一条：{}"
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "{} 随 Shell 一起提供。在这里更改后，更新会保留你的副本，并提供与新版本比较的选项。"
 
-#~ msgid "Downloading the snippet…"
-#~ msgstr "正在下载扩展功能…"
+#~ msgid "Add a tip"
+#~ msgstr "添加提示"
+
+#~ msgid "The file doesn't start with the generated header."
+#~ msgstr "文件开头不是自动生成的文件头。"
+
+#~ msgid "Add a separator after"
+#~ msgstr "在后面添加分隔线"
+
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "此扩展功能不会添加自己的菜单项：它会更改或隐藏其他菜单项，或在其他位置起作用。以下是它的代码。"
+
+#~ msgid "no selection"
+#~ msgstr "未选择"
+
+#~ msgid "Couldn't turn on {}"
+#~ msgstr "无法开启“{}”"
+
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "无法预览（{}）。以下是此扩展功能的代码。"

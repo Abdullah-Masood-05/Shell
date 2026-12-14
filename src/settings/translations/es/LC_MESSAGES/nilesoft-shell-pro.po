@@ -4121,7 +4121,7 @@ msgstr "{}: tu copia y la nueva versión"
 msgid "Red lines are only in your copy. Green lines are in the new version."
 msgstr "Las líneas rojas solo están en tu copia. Las líneas verdes están en la nueva versión."
 
-#: src/ConfigUpdateController.cpp:235 src/Updater.cpp:886
+#: src/ConfigUpdateController.cpp:235 src/Updater.cpp:893
 msgid "Couldn't read {}."
 msgstr "No se pudo leer {}."
 
@@ -5919,7 +5919,7 @@ msgstr "No se pudieron buscar actualizaciones: {}"
 msgid "This release has no download for this kind of install. Get it from the release page."
 msgstr "Esta versión no tiene descarga para este tipo de instalación. Obtenla en la página de la versión."
 
-#: src/UpdateController.cpp:764 src/Updater.cpp:1209
+#: src/UpdateController.cpp:764 src/Updater.cpp:1216
 msgid "Couldn't find %LOCALAPPDATA%."
 msgstr "No se encontró %LOCALAPPDATA%."
 
@@ -6003,139 +6003,139 @@ msgstr "GitHub: {}"
 msgid "The list of releases couldn't be read."
 msgstr "No se pudo leer la lista de versiones."
 
-#: src/Updater.cpp:799
+#: src/Updater.cpp:803
 msgid "The download address is not a release of Nilesoft Shell Pro: {}"
 msgstr "La dirección de descarga no es una versión de Nilesoft Shell Pro: {}"
 
-#: src/Updater.cpp:806 src/Updater.cpp:819 src/Updater.cpp:1273
+#: src/Updater.cpp:810 src/Updater.cpp:823 src/Updater.cpp:1280
 msgid "Couldn't write {}."
 msgstr "No se pudo escribir {}."
 
-#: src/Updater.cpp:827
+#: src/Updater.cpp:831
 msgid "Couldn't save {}."
 msgstr "No se pudo guardar {}."
 
-#: src/Updater.cpp:858
+#: src/Updater.cpp:865
 msgid "NSP_UPDATE_FEED: couldn't read {}."
 msgstr "NSP_UPDATE_FEED: no se pudo leer {}."
 
-#: src/Updater.cpp:892
+#: src/Updater.cpp:899
 msgid "{} is not served from this project's releases."
 msgstr "{} no proviene de las versiones publicadas de este proyecto."
 
-#: src/Updater.cpp:897
+#: src/Updater.cpp:904
 msgid "Couldn't download {}: {}"
 msgstr "No se pudo descargar {}: {}"
 
-#: src/Updater.cpp:916 src/Updater.cpp:957
+#: src/Updater.cpp:923 src/Updater.cpp:964
 msgid "This release has no SHA256SUMS.txt, so the download can't be verified."
 msgstr "Esta versión no tiene SHA256SUMS.txt, así que la descarga no se puede verificar."
 
-#: src/Updater.cpp:925 src/Updater.cpp:974
+#: src/Updater.cpp:932 src/Updater.cpp:981
 msgid "SHA256SUMS.txt has no entry for {}."
 msgstr "SHA256SUMS.txt no tiene entrada para {}."
 
-#: src/Updater.cpp:929
+#: src/Updater.cpp:936
 msgid "update.json doesn't match SHA256SUMS.txt."
 msgstr "update.json no coincide con SHA256SUMS.txt."
 
-#: src/Updater.cpp:939
+#: src/Updater.cpp:946
 msgid "update.json is for another version."
 msgstr "update.json es de otra versión."
 
-#: src/Updater.cpp:952
+#: src/Updater.cpp:959
 msgid "The release lists an asset with an unusable name."
 msgstr "La versión incluye un recurso con un nombre inutilizable."
 
-#: src/Updater.cpp:963 src/Updater.cpp:1252
+#: src/Updater.cpp:970 src/Updater.cpp:1259
 msgid "Couldn't create {}."
 msgstr "No se pudo crear {}."
 
-#: src/Updater.cpp:987
+#: src/Updater.cpp:994
 msgid "Couldn't copy {}."
 msgstr "No se pudo copiar {}."
 
-#: src/Updater.cpp:996
+#: src/Updater.cpp:1003
 msgid "The download failed: {}"
 msgstr "La descarga falló: {}"
 
-#: src/Updater.cpp:1004
+#: src/Updater.cpp:1011
 msgid "nothing"
 msgstr "nada"
 
-#: src/Updater.cpp:1005
+#: src/Updater.cpp:1012
 msgid "The download doesn't match SHA256SUMS.txt, so it was deleted. Expected {}…, got {}."
 msgstr "La descarga no coincide con SHA256SUMS.txt, así que se eliminó. Se esperaba {}…, se obtuvo {}."
 
-#: src/Updater.cpp:1020
+#: src/Updater.cpp:1027
 msgid "The staging folder is not empty."
 msgstr "La carpeta de preparación no está vacía."
 
-#: src/Updater.cpp:1027
+#: src/Updater.cpp:1034
 msgid "tar.exe (part of Windows 10 and later) was not found."
 msgstr "No se encontró tar.exe (parte de Windows 10 y posteriores)."
 
-#: src/Updater.cpp:1035
+#: src/Updater.cpp:1042
 msgid "Couldn't start tar.exe: {}."
 msgstr "No se pudo iniciar tar.exe: {}."
 
-#: src/Updater.cpp:1047
+#: src/Updater.cpp:1054
 msgid "The zip couldn't be extracted (tar.exe exit code {})."
 msgstr "No se pudo extraer el zip (código de salida de tar.exe: {})."
 
-#: src/Updater.cpp:1055
+#: src/Updater.cpp:1062
 msgid "The zip contains a link, which an update never does."
 msgstr "El zip contiene un vínculo, algo que una actualización nunca hace."
 
-#: src/Updater.cpp:1060
+#: src/Updater.cpp:1067
 msgid "The zip contains a file outside its folder."
 msgstr "El zip contiene un archivo fuera de su carpeta."
 
-#: src/Updater.cpp:1105
+#: src/Updater.cpp:1112
 msgid "The update doesn't contain NilesoftShellPro.exe and shell.dll."
 msgstr "La actualización no contiene NilesoftShellPro.exe ni shell.dll."
 
-#: src/Updater.cpp:1109
+#: src/Updater.cpp:1116
 msgid "The install folder {} doesn't exist."
 msgstr "La carpeta de instalación {} no existe."
 
-#: src/Updater.cpp:1119 src/Updater.cpp:1223
+#: src/Updater.cpp:1126 src/Updater.cpp:1230
 msgid "Couldn't read the update's files."
 msgstr "No se pudieron leer los archivos de la actualización."
 
-#: src/Updater.cpp:1161
+#: src/Updater.cpp:1168
 msgid "Couldn't replace {}: {}."
 msgstr "No se pudo reemplazar {}: {}."
 
-#: src/Updater.cpp:1171 src/Updater.cpp:1264
+#: src/Updater.cpp:1178 src/Updater.cpp:1271
 msgid "Couldn't write {}: {}."
 msgstr "No se pudo escribir {}: {}."
 
-#: src/Updater.cpp:1205
+#: src/Updater.cpp:1212
 msgid "This release has no app package."
 msgstr "Esta versión no tiene paquete de la aplicación."
 
-#: src/Updater.cpp:1229
+#: src/Updater.cpp:1236
 msgid "The app package has no {}."
 msgstr "El paquete de la aplicación no tiene {}."
 
-#: src/Updater.cpp:1233
+#: src/Updater.cpp:1240
 msgid "{} in the app package doesn't match update.json."
 msgstr "{} del paquete de la aplicación no coincide con update.json."
 
-#: src/Updater.cpp:1241
+#: src/Updater.cpp:1248
 msgid "The app package has a file update.json doesn't list: {}."
 msgstr "El paquete de la aplicación tiene un archivo que update.json no incluye: {}."
 
-#: src/Updater.cpp:1266
+#: src/Updater.cpp:1273
 msgid "{} was not written correctly."
 msgstr "{} no se escribió correctamente."
 
-#: src/Updater.cpp:1280
+#: src/Updater.cpp:1287
 msgid "Couldn't replace {}."
 msgstr "No se pudo reemplazar {}."
 
-#: src/Updater.cpp:1296
+#: src/Updater.cpp:1303
 msgid "Couldn't create {}: {}."
 msgstr "No se pudo crear {}: {}."
 
@@ -6231,47 +6231,47 @@ msgstr "Establecer como fondo de escritorio"
 msgid "Restore previous versions"
 msgstr "Restaurar versiones anteriores"
 
-#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
-#~ msgstr "Las actualizaciones se descargan y verifican en segundo plano; tú eliges cuándo reiniciar. Las instalaciones MSI aún necesitan una solicitud de administrador."
-
-#~ msgid "Couldn't download SHA256SUMS.txt: {}"
-#~ msgstr "No se pudo descargar SHA256SUMS.txt: {}"
-
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "{} vino con Shell. Una vez que lo cambies aquí, las actualizaciones conservan tu copia y ofrecen compararla con la nueva."
-
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "Sin vista previa ({}). Este es el código del snippet."
-
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "Este snippet no agrega elementos propios: cambia u oculta otros elementos, o funciona en otro lugar. Este es su código."
-
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "Tus cambios se conservan. Compara un archivo con la nueva versión o usa la nueva versión en su lugar. Tu copia se guarda primero en Copias de seguridad."
-
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "Auto sigue el idioma de visualización de Windows, que ahora es {}. Un cambio se aplica de inmediato."
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "Los elementos del snippet aparecen marcados en azul; los atenuados ya están en el menú."
-
 #~ msgid "When the app starts, at most once a day."
 #~ msgstr "Al iniciar la aplicación, como máximo una vez al día."
 
 #~ msgid "Shown for a {} file."
 #~ msgstr "Se muestra para un archivo {}."
 
-#~ msgid "(set when the menu opens)"
-#~ msgstr "(se define al abrir el menú)"
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
+
+#~ msgid "Couldn't download SHA256SUMS.txt: {}"
+#~ msgstr "No se pudo descargar SHA256SUMS.txt: {}"
 
 #~ msgid "Program (.exe)"
 #~ msgstr "Programa (.exe)"
 
-#~ msgid "To move one of your items, use Edit code or the Menu Builder."
-#~ msgstr "Para mover uno de tus elementos, usa Editar código o el Creador de menús."
+#~ msgid "(set when the menu opens)"
+#~ msgstr "(se define al abrir el menú)"
+
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "Auto sigue el idioma de visualización de Windows, que ahora es {}. Un cambio se aplica de inmediato."
+
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "Tus cambios se conservan. Compara un archivo con la nueva versión o usa la nueva versión en su lugar. Tu copia se guarda primero en Copias de seguridad."
 
 #~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
 #~ msgstr "Los elementos de Windows que ocultaste, renombraste o moviste en la página Mapa de menús."
 
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "Los elementos del snippet aparecen marcados en azul; los atenuados ya están en el menú."
+
+#~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
+#~ msgstr "Las actualizaciones se descargan y verifican en segundo plano; tú eliges cuándo reiniciar. Las instalaciones MSI aún necesitan una solicitud de administrador."
+
+#~ msgid "To move one of your items, use Edit code or the Menu Builder."
+#~ msgstr "Para mover uno de tus elementos, usa Editar código o el Creador de menús."
+
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "{} vino con Shell. Una vez que lo cambies aquí, las actualizaciones conservan tu copia y ofrecen compararla con la nueva."
+
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "Este snippet no agrega elementos propios: cambia u oculta otros elementos, o funciona en otro lugar. Este es su código."
+
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "Sin vista previa ({}). Este es el código del snippet."

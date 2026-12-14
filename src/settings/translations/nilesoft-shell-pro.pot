@@ -4077,7 +4077,7 @@ msgstr ""
 msgid "Red lines are only in your copy. Green lines are in the new version."
 msgstr ""
 
-#: src/ConfigUpdateController.cpp:235 src/Updater.cpp:886
+#: src/ConfigUpdateController.cpp:235 src/Updater.cpp:893
 msgid "Couldn't read {}."
 msgstr ""
 
@@ -5862,7 +5862,7 @@ msgstr ""
 msgid "This release has no download for this kind of install. Get it from the release page."
 msgstr ""
 
-#: src/UpdateController.cpp:764 src/Updater.cpp:1209
+#: src/UpdateController.cpp:764 src/Updater.cpp:1216
 msgid "Couldn't find %LOCALAPPDATA%."
 msgstr ""
 
@@ -5946,139 +5946,139 @@ msgstr ""
 msgid "The list of releases couldn't be read."
 msgstr ""
 
-#: src/Updater.cpp:799
+#: src/Updater.cpp:803
 msgid "The download address is not a release of Nilesoft Shell Pro: {}"
 msgstr ""
 
-#: src/Updater.cpp:806 src/Updater.cpp:819 src/Updater.cpp:1273
+#: src/Updater.cpp:810 src/Updater.cpp:823 src/Updater.cpp:1280
 msgid "Couldn't write {}."
 msgstr ""
 
-#: src/Updater.cpp:827
+#: src/Updater.cpp:831
 msgid "Couldn't save {}."
 msgstr ""
 
-#: src/Updater.cpp:858
+#: src/Updater.cpp:865
 msgid "NSP_UPDATE_FEED: couldn't read {}."
 msgstr ""
 
-#: src/Updater.cpp:892
+#: src/Updater.cpp:899
 msgid "{} is not served from this project's releases."
 msgstr ""
 
-#: src/Updater.cpp:897
+#: src/Updater.cpp:904
 msgid "Couldn't download {}: {}"
 msgstr ""
 
-#: src/Updater.cpp:916 src/Updater.cpp:957
+#: src/Updater.cpp:923 src/Updater.cpp:964
 msgid "This release has no SHA256SUMS.txt, so the download can't be verified."
 msgstr ""
 
-#: src/Updater.cpp:925 src/Updater.cpp:974
+#: src/Updater.cpp:932 src/Updater.cpp:981
 msgid "SHA256SUMS.txt has no entry for {}."
 msgstr ""
 
-#: src/Updater.cpp:929
+#: src/Updater.cpp:936
 msgid "update.json doesn't match SHA256SUMS.txt."
 msgstr ""
 
-#: src/Updater.cpp:939
+#: src/Updater.cpp:946
 msgid "update.json is for another version."
 msgstr ""
 
-#: src/Updater.cpp:952
+#: src/Updater.cpp:959
 msgid "The release lists an asset with an unusable name."
 msgstr ""
 
-#: src/Updater.cpp:963 src/Updater.cpp:1252
+#: src/Updater.cpp:970 src/Updater.cpp:1259
 msgid "Couldn't create {}."
 msgstr ""
 
-#: src/Updater.cpp:987
+#: src/Updater.cpp:994
 msgid "Couldn't copy {}."
 msgstr ""
 
-#: src/Updater.cpp:996
+#: src/Updater.cpp:1003
 msgid "The download failed: {}"
 msgstr ""
 
-#: src/Updater.cpp:1004
+#: src/Updater.cpp:1011
 msgid "nothing"
 msgstr ""
 
-#: src/Updater.cpp:1005
+#: src/Updater.cpp:1012
 msgid "The download doesn't match SHA256SUMS.txt, so it was deleted. Expected {}…, got {}."
 msgstr ""
 
-#: src/Updater.cpp:1020
+#: src/Updater.cpp:1027
 msgid "The staging folder is not empty."
 msgstr ""
 
-#: src/Updater.cpp:1027
+#: src/Updater.cpp:1034
 msgid "tar.exe (part of Windows 10 and later) was not found."
 msgstr ""
 
-#: src/Updater.cpp:1035
+#: src/Updater.cpp:1042
 msgid "Couldn't start tar.exe: {}."
 msgstr ""
 
-#: src/Updater.cpp:1047
+#: src/Updater.cpp:1054
 msgid "The zip couldn't be extracted (tar.exe exit code {})."
 msgstr ""
 
-#: src/Updater.cpp:1055
+#: src/Updater.cpp:1062
 msgid "The zip contains a link, which an update never does."
 msgstr ""
 
-#: src/Updater.cpp:1060
+#: src/Updater.cpp:1067
 msgid "The zip contains a file outside its folder."
 msgstr ""
 
-#: src/Updater.cpp:1105
+#: src/Updater.cpp:1112
 msgid "The update doesn't contain NilesoftShellPro.exe and shell.dll."
 msgstr ""
 
-#: src/Updater.cpp:1109
+#: src/Updater.cpp:1116
 msgid "The install folder {} doesn't exist."
 msgstr ""
 
-#: src/Updater.cpp:1119 src/Updater.cpp:1223
+#: src/Updater.cpp:1126 src/Updater.cpp:1230
 msgid "Couldn't read the update's files."
 msgstr ""
 
-#: src/Updater.cpp:1161
+#: src/Updater.cpp:1168
 msgid "Couldn't replace {}: {}."
 msgstr ""
 
-#: src/Updater.cpp:1171 src/Updater.cpp:1264
+#: src/Updater.cpp:1178 src/Updater.cpp:1271
 msgid "Couldn't write {}: {}."
 msgstr ""
 
-#: src/Updater.cpp:1205
+#: src/Updater.cpp:1212
 msgid "This release has no app package."
 msgstr ""
 
-#: src/Updater.cpp:1229
+#: src/Updater.cpp:1236
 msgid "The app package has no {}."
 msgstr ""
 
-#: src/Updater.cpp:1233
+#: src/Updater.cpp:1240
 msgid "{} in the app package doesn't match update.json."
 msgstr ""
 
-#: src/Updater.cpp:1241
+#: src/Updater.cpp:1248
 msgid "The app package has a file update.json doesn't list: {}."
 msgstr ""
 
-#: src/Updater.cpp:1266
+#: src/Updater.cpp:1273
 msgid "{} was not written correctly."
 msgstr ""
 
-#: src/Updater.cpp:1280
+#: src/Updater.cpp:1287
 msgid "Couldn't replace {}."
 msgstr ""
 
-#: src/Updater.cpp:1296
+#: src/Updater.cpp:1303
 msgid "Couldn't create {}: {}."
 msgstr ""
 
