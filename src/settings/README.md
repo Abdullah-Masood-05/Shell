@@ -136,11 +136,11 @@ at run time.
    Untranslated text stays in English", how many of the app's strings it translates, how
    many are missing or fuzzy, and *Reload* (read the file again after saving it) and *Stop*.
    Nothing is saved.
-4. **Share it** in [GitHub Discussions](https://github.com/Abdullah-Masood-05/Shell/discussions),
+4. **Share it** in [GitHub Discussions](https://github.com/NilesoftShellPro/Shell/discussions),
    or open a pull request that puts it at `translations/<code>/LC_MESSAGES/nilesoft-shell-pro.po`
    (`scripts/update-translations.ps1 -Import fr.po` merges a file someone sent).
 
-The same steps are on the website: [Preferences > Translating the app](https://abdullah-masood-05.github.io/Shell/app/preferences/#translate).
+The same steps are on the website: [Preferences > Translating the app](https://nilesoftshellpro.github.io/Shell/app/preferences/#translate).
 
 ### For developers
 

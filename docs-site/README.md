@@ -1,6 +1,6 @@
 # Docs site
 
-Builds the GitHub Pages site (https://abdullah-masood-05.github.io/Shell/) from the HTML fragments in `../docs`.
+Builds the GitHub Pages site (https://nilesoftshellpro.github.io/Shell/) from the HTML fragments in `../docs`.
 The fragments and `../docs/menu.json` stay the source of truth, shared with upstream; this folder only adds the layout,
 styles and build.
 

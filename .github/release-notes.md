@@ -3,7 +3,7 @@
 > [!CAUTION]
 > **If the original Nilesoft Shell is installed, uninstall it before installing Nilesoft Shell Pro.** Pro has its own name and does not replace the original (installed with its own installer, winget, Scoop or Chocolatey, or a portable copy), so both stay registered with Explorer and collide: the context menu can stop appearing or show up twice. Uninstall it from *Settings > Apps > Installed apps*; for a portable copy run `shell -unregister -restart` from its folder and delete the folder. Back up your `shell.nss` and `imports` folder first if you want to keep your configuration. Updating from an earlier Nilesoft Shell Pro version is fine.
 
-Documentation: https://abdullah-masood-05.github.io/Shell/. *About this fork* there lists everything this fork changes, and each earlier release lists its own changes.
+Documentation: https://nilesoftshellpro.github.io/Shell/. *About this fork* there lists everything this fork changes, and each earlier release lists its own changes.
 
 ## What's new in {{VERSION}}
 
@@ -30,7 +30,7 @@ Get-FileHash .\setup-x64.msi -Algorithm SHA256
 
 The MSIs, `shell.exe`, `shell.dll` and `NilesoftShellPro.exe` are **not code-signed**. Windows SmartScreen may show "Windows protected your PC" when you run the installer or `NilesoftShellPro.exe`; choose *More info*, then *Run anyway*, if you trust this release. Check the SHA-256 hash first.
 
-Report problems at https://github.com/Abdullah-Masood-05/Shell/issues and include the output of `shell.exe -status`. Questions and ideas are welcome in [Discussions](https://github.com/Abdullah-Masood-05/Shell/discussions).
+Report problems at https://github.com/NilesoftShellPro/Shell/issues and include the output of `shell.exe -status`. Questions and ideas are welcome in [Discussions](https://github.com/NilesoftShellPro/Shell/discussions).
 
 ## Credits
 
