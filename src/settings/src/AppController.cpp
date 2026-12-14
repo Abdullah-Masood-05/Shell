@@ -466,6 +466,8 @@ void AppController::bindCallbacks()
         std::ofstream out(fs::path(widen(path)), std::ios::binary | std::ios::trunc);
         if (!out)
             return;
+        // shell.dll appends UTF-16LE and writes the BOM only when it creates the file.
+        out.write("\xFF\xFE", 2);
         out.close();
         st.set_diagnostics(std::make_shared<slint::VectorModel<Diagnostic>>(std::vector<Diagnostic>{}));
     });

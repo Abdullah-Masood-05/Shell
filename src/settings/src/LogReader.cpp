@@ -72,15 +72,28 @@ std::vector<LogEntry> readTail(const fs::path &log, size_t maxEntries, size_t ma
     if (size == 0)
         return out;
 
-    char bom[2]{};
+    char head[64]{};
     in.seekg(0);
-    in.read(bom, 2);
-    const bool utf16 = size >= 2 && uint8_t(bom[0]) == 0xFF && uint8_t(bom[1]) == 0xFE;
+    in.read(head, std::streamsize(std::min<size_t>(size, sizeof head)));
+    const size_t headLen = size_t(in.gcount());
+    in.clear();
+    const bool bom = headLen >= 2 && uint8_t(head[0]) == 0xFF && uint8_t(head[1]) == 0xFE;
+    // shell.dll writes UTF-16LE and only puts the BOM in a new file. A log emptied in
+    // place (Clear log in 2.3.3) goes on in UTF-16LE without one: ASCII text then has
+    // a zero in every odd byte.
+    bool utf16 = bom;
+    if (!utf16 && headLen >= 4) {
+        size_t pairs = 0, zeroHigh = 0;
+        for (size_t i = 0; i + 1 < headLen; i += 2, ++pairs)
+            if (head[i] != 0 && head[i + 1] == 0)
+                ++zeroHigh;
+        utf16 = zeroHigh * 4 >= pairs * 3;
+    }
 
     size_t start = size > maxBytes ? size - maxBytes : 0;
     if (utf16 && (start % 2))
-        ++start; // keep UTF-16 code units aligned (the BOM is 2 bytes)
-    if (utf16 && start < 2)
+        ++start; // keep UTF-16 code units aligned
+    if (bom && start < 2)
         start = 2;
     std::string raw(size - start, '\0');
     in.seekg(std::streamoff(start));
@@ -100,7 +113,7 @@ std::vector<LogEntry> readTail(const fs::path &log, size_t maxEntries, size_t ma
 
     // When reading from the middle, the first line is probably cut; drop it.
     size_t pos = 0;
-    if (start > (utf16 ? 2u : 0u)) {
+    if (start > (bom ? 2u : 0u)) {
         auto nl = textUtf8.find('\n');
         pos = nl == std::string::npos ? textUtf8.size() : nl + 1;
     }

@@ -224,6 +224,7 @@ if(SETTINGS_BUILD_TESTS AND TARGET nsscore)
         src/ShortcutKeys.cpp
         src/Background.cpp
         tests/test_app_channel.cpp
+        tests/test_logreader.cpp
         src/AppChannel.cpp
         src/BackupsModel.cpp
         src/CarryOver.cpp
@@ -235,6 +236,7 @@ if(SETTINGS_BUILD_TESTS AND TARGET nsscore)
         src/ExcludeRules.cpp
         src/FileWatcher.cpp
         src/Highlight.cpp
+        src/LogReader.cpp
         src/PendingChanges.cpp
         src/PoFile.cpp
         src/SnippetPreview.cpp
