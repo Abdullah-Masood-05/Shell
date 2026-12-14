@@ -93,7 +93,7 @@
 (function () {
 	var sel = "a[data-latest-beta], [data-latest-beta-version], [data-latest-stable-version], .beta-offer";
 	if (!document.querySelector(sel) || !window.fetch) return;
-	fetch("https://api.github.com/repos/Abdullah-Masood-05/Shell/releases?per_page=20")
+	fetch("https://api.github.com/repos/NilesoftShellPro/Shell/releases?per_page=20")
 		.then(function (r) { return r.ok ? r.json() : []; })
 		.then(function (list) {
 			var beta = null, stable = null, stableFirst = false;

@@ -9,16 +9,16 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Abdullah-Masood-05/Shell/actions/workflows/build.yml"><img src="https://github.com/Abdullah-Masood-05/Shell/actions/workflows/build.yml/badge.svg?branch=dev" alt="Build"></a>
-  <a href="https://github.com/Abdullah-Masood-05/Shell/actions/workflows/docs.yml"><img src="https://github.com/Abdullah-Masood-05/Shell/actions/workflows/docs.yml/badge.svg" alt="Docs"></a>
+  <a href="https://github.com/NilesoftShellPro/Shell/actions/workflows/build.yml"><img src="https://github.com/NilesoftShellPro/Shell/actions/workflows/build.yml/badge.svg?branch=dev" alt="Build"></a>
+  <a href="https://github.com/NilesoftShellPro/Shell/actions/workflows/docs.yml"><img src="https://github.com/NilesoftShellPro/Shell/actions/workflows/docs.yml/badge.svg" alt="Docs"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
 </p>
 
 <p align="center">
-  <a href="https://abdullah-masood-05.github.io/Shell/"><b>Documentation</b></a> &middot;
-  <a href="https://abdullah-masood-05.github.io/Shell/troubleshooting/">Troubleshooting</a> &middot;
-  <a href="https://github.com/Abdullah-Masood-05/Shell/releases"><b>Download</b></a> &middot;
-  <a href="https://github.com/Abdullah-Masood-05/Shell/issues">Issues</a> &middot;
+  <a href="https://nilesoftshellpro.github.io/Shell/"><b>Documentation</b></a> &middot;
+  <a href="https://nilesoftshellpro.github.io/Shell/troubleshooting/">Troubleshooting</a> &middot;
+  <a href="https://github.com/NilesoftShellPro/Shell/releases"><b>Download</b></a> &middot;
+  <a href="https://github.com/NilesoftShellPro/Shell/issues">Issues</a> &middot;
   <a href="https://buy.polar.sh/polar_cl_iccBChKQyqil3EgBBtV6qM3lfDpLk4sVu1OpK1j0jQ4"><b>Support</b></a> &middot;
   <a href="https://github.com/moudey/Shell">Original project</a> &middot;
   <a href="https://nilesoft.org">nilesoft.org</a>
@@ -32,13 +32,13 @@
 </p>
 
 **Download the latest stable release:**
-[setup-x64.msi](https://github.com/Abdullah-Masood-05/Shell/releases/latest/download/setup-x64.msi) ·
-[setup-arm64.msi](https://github.com/Abdullah-Masood-05/Shell/releases/latest/download/setup-arm64.msi) ·
-[setup-x86.msi](https://github.com/Abdullah-Masood-05/Shell/releases/latest/download/setup-x86.msi) ·
-[portable zip (per user, no admin)](https://github.com/Abdullah-Masood-05/Shell/releases/latest/download/NilesoftShellPro-x64-portable.zip) ·
-[all releases](https://github.com/Abdullah-Masood-05/Shell/releases). These links always point to the newest stable release.
+[setup-x64.msi](https://github.com/NilesoftShellPro/Shell/releases/latest/download/setup-x64.msi) ·
+[setup-arm64.msi](https://github.com/NilesoftShellPro/Shell/releases/latest/download/setup-arm64.msi) ·
+[setup-x86.msi](https://github.com/NilesoftShellPro/Shell/releases/latest/download/setup-x86.msi) ·
+[portable zip (per user, no admin)](https://github.com/NilesoftShellPro/Shell/releases/latest/download/NilesoftShellPro-x64-portable.zip) ·
+[all releases](https://github.com/NilesoftShellPro/Shell/releases). These links always point to the newest stable release.
 
-**Betas:** test versions with the newest features come out before each stable release. They are on the [releases page](https://github.com/Abdullah-Masood-05/Shell/releases), marked Pre-release. They may have bugs; tell us what you find.
+**Betas:** test versions with the newest features come out before each stable release. They are on the [releases page](https://github.com/NilesoftShellPro/Shell/releases), marked Pre-release. They may have bugs; tell us what you find.
 
 **Support the project:** [Get private Discord access](https://buy.polar.sh/polar_cl_iccBChKQyqil3EgBBtV6qM3lfDpLk4sVu1OpK1j0jQ4) for early builds and a direct line to me. It also helps pay for code signing, so Windows stops warning about the installer.
 
@@ -76,11 +76,11 @@ Nilesoft Shell Pro is not on winget, Scoop, Chocolatey or any other package mana
 - **Backups keep all your files**, such as your own icons, not only the `.nss` files.
 - **Fixes:** New folder on the desktop no longer crashes File Explorer, System > Empty Recycle Bin works, and menu items a program draws itself, such as XnView's image preview, show again.
 
-The full list is in the [2.3.0 release notes](https://github.com/Abdullah-Masood-05/Shell/releases/tag/v2.3.0).
+The full list is in the [2.3.0 release notes](https://github.com/NilesoftShellPro/Shell/releases/tag/v2.3.0).
 
 ## What's different in Pro
 
-The complete list of credits and acknowledgments can be found on the [About This Fork](<https://abdullah-masood-05.github.io/Shell/fork>) page.
+The complete list of credits and acknowledgments can be found on the [About This Fork](<https://nilesoftshellpro.github.io/Shell/fork>) page.
 
 - **Security.** Registration no longer gives the Users group full control of the Windows 11 context-menu CLSID key
   (the TreatAs ACL), and no longer widens the access rights on the program folder.
@@ -99,7 +99,7 @@ The complete list of credits and acknowledgments can be found on the [About This
 - **More functions for your menu files.** Many come from RubicBG's ReShell, shared with his permission: `str.fmt`,
   `app.set`/`app.get` to remember values, Save As and folder boxes, drop-down lists in `input()`, battery, memory and
   screen details, the copied files on the clipboard, and more. Long-standing bugs in `color.rgb`, `key.ctrl()`,
-  `str.split` and the `type.*` values are fixed. The [Functions](https://abdullah-masood-05.github.io/Shell/functions/)
+  `str.split` and the `type.*` values are fixed. The [Functions](https://nilesoftshellpro.github.io/Shell/functions/)
   pages list them.
 - **Per-user mode.** `shell -register -user` registers for the current user under `HKEY_CURRENT_USER` without
   administrator rights, and the configuration can live in `%APPDATA%\Nilesoft\Shell`.
@@ -166,9 +166,9 @@ The screenshots of the app are made by
 > 5. **Another antivirus:** restore the file from its quarantine and add the same folder to its exclusions, then
 >    restart Explorer.
 >
-> Only download from the [releases page](https://github.com/Abdullah-Masood-05/Shell/releases).
+> Only download from the [releases page](https://github.com/NilesoftShellPro/Shell/releases).
 
-Each [release](https://github.com/Abdullah-Masood-05/Shell/releases) has `setup-x64.msi`, `setup-arm64.msi`,
+Each [release](https://github.com/NilesoftShellPro/Shell/releases) has `setup-x64.msi`, `setup-arm64.msi`,
 `setup-x86.msi`, `NilesoftShellPro-<version>-x64-portable.zip` and `SHA256SUMS.txt`. The files are not code-signed, so
 Windows SmartScreen may warn before running them.
 
@@ -219,14 +219,14 @@ Nilesoft Shell Pro (`NilesoftShellPro.exe`) runs as the current user and needs n
 **Updates.** The app checks this repository's GitHub releases once a day (Preferences, *Check for updates
 automatically*, on by default), downloads the MSI or portable zip that matches your install, verifies it against the
 release's `SHA256SUMS.txt` and installs it after you click *Download and install* (MSI installs show one administrator
-prompt). Details: [Preferences & Updates](https://abdullah-masood-05.github.io/Shell/app/preferences/#updates).
+prompt). Details: [Preferences & Updates](https://nilesoftshellpro.github.io/Shell/app/preferences/#updates).
 
 Changes made on Appearance, Behavior and Rules & Filters are written to `imports/settings-app.nss`, imported last, so
 your own files stay as you wrote them. Every save is checked with `shell -config:check` first, and a configuration that
-Shell would reject is not written. Details: [The app](https://abdullah-masood-05.github.io/Shell/settings-app/); each page
-has its own guide, for example [Home](https://abdullah-masood-05.github.io/Shell/app/home/),
-[Config Editor](https://abdullah-masood-05.github.io/Shell/app/config-editor/) and
-[Backups](https://abdullah-masood-05.github.io/Shell/app/backups/).
+Shell would reject is not written. Details: [The app](https://nilesoftshellpro.github.io/Shell/settings-app/); each page
+has its own guide, for example [Home](https://nilesoftshellpro.github.io/Shell/app/home/),
+[Config Editor](https://nilesoftshellpro.github.io/Shell/app/config-editor/) and
+[Backups](https://nilesoftshellpro.github.io/Shell/app/backups/).
 
 The app is built with [Slint](https://slint.dev) 1.18 (C++), used under the Slint Royalty-free License 2.0. It also
 uses [JSON for Modern C++](https://github.com/nlohmann/json) and
@@ -251,7 +251,7 @@ Run `shell.exe` from its folder. Options start with `-` or `/`; `shell -?` shows
 | `-status` | Print the installation state as JSON | No |
 | `-out:<file>` | Write `-config:*` and `-status` output to a file | No |
 
-Details and output formats: [Command line](https://abdullah-masood-05.github.io/Shell/command-line/).
+Details and output formats: [Command line](https://nilesoftshellpro.github.io/Shell/command-line/).
 
 ## Build from source
 

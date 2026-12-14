@@ -25,8 +25,8 @@ const SRC = join(import.meta.dir, "src");
 const DIST = join(import.meta.dir, "dist");
 
 const BASE = normalizeBase(process.env.BASE ?? "/Shell/");
-const SITE = (process.env.SITE ?? "https://abdullah-masood-05.github.io").replace(/\/+$/, "");
-const REPO = process.env.REPO ?? "Abdullah-Masood-05/Shell";
+const SITE = (process.env.SITE ?? "https://nilesoftshellpro.github.io").replace(/\/+$/, "");
+const REPO = process.env.REPO ?? "NilesoftShellPro/Shell";
 const BRANCH = process.env.BRANCH ?? "dev";
 const STRICT_ANCHORS = process.env.STRICT_ANCHORS === "1";
 
@@ -39,7 +39,7 @@ const LINK_ALIASES: Record<string, string> = {
 	// "Dynamic" items were renamed "New items"; the #menu/#item anchors match.
 	"/docs/configuration/dynamic": "/docs/configuration/new-items",
 	// The installer download page lives on nilesoft.org.
-	"/download": "https://github.com/Abdullah-Masood-05/Shell/releases/latest",
+	"/download": "https://github.com/NilesoftShellPro/Shell/releases/latest",
 };
 
 function normalizeBase(b: string): string {
