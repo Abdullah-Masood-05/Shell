@@ -90,6 +90,72 @@ R"nss(menu(where=sel.count>0 type='file|dir|drive|namespace|back' mode="multiple
 )nss"
 },
 // v2.3.0-beta.1
+{ "imports/goto.nss",
+R"nss(menu(type='*' where=window.is_taskbar||sel.count mode=mode.multiple title=title.go_to sep=sep.both image=\uE14A)
+{
+	menu(title=loc.folder image=\uE1F4)
+	{
+		item(title=loc.goto_windows image=inherit cmd=sys.dir)
+		item(title=loc.goto_system image=inherit cmd=sys.bin)
+		item(title=loc.goto_program_files image=inherit cmd=sys.prog)
+		item(title=loc.goto_program_files_x86 image=inherit cmd=sys.prog32)
+		item(title=loc.goto_programdata image=inherit cmd=sys.programdata)
+		item(title=loc.goto_applications image=inherit cmd='shell:appsfolder')
+		item(title=loc.goto_users image=inherit cmd=sys.users)
+		separator
+		//item(title='@user.name@@@sys.name' vis=label)
+		item(title=loc.goto_desktop image=inherit cmd=user.desktop)
+		item(title=loc.goto_downloads image=inherit cmd=user.downloads)
+		item(title=loc.goto_pictures image=inherit cmd=user.pictures)
+		item(title=loc.goto_documents image=inherit cmd=user.documents)
+		item(title=loc.goto_startmenu image=inherit cmd=user.startmenu)
+		item(title=loc.goto_profile image=inherit cmd=user.dir)
+		item(title=loc.goto_appdata image=inherit cmd=user.appdata)
+		item(title=loc.goto_temp image=inherit cmd=user.temp)
+	}
+	item(title=title.control_panel image=\uE0F3 cmd='shell:::{5399E694-6CE5-4D6C-8FCE-1D8870FDCBA0}')
+	item(title=loc.all_control_panel_items image=\uE0F3 cmd='shell:::{ED7BA470-8E54-465E-825C-99712043E01C}')
+	item(title=title.run image=\uE14B cmd='shell:::{2559a1f3-21d7-11d4-bdaf-00c04f60b9f0}')
+	menu(where=sys.ver.major >= 10 title=title.settings sep=sep.before image=\uE0F3)
+	{
+		// https://docs.microsoft.com/en-us/windows/uwp/launch-resume/launch-settings-app
+		item(title=loc.system image=inherit cmd='ms-settings:')
+		item(title=loc.about image=inherit cmd='ms-settings:about')
+		item(title=loc.your_info image=inherit cmd='ms-settings:yourinfo')
+		item(title=loc.system_info image=inherit cmd-line='/K systeminfo')
+		item(title=loc.search cmd='search-ms:' image=inherit)
+		item(title=loc.usb image=inherit cmd='ms-settings:usb')
+		item(title=loc.windows_update image=inherit cmd='ms-settings:windowsupdate')
+		item(title=loc.windows_defender image=inherit cmd='ms-settings:windowsdefender')
+		menu(title=loc.apps image=inherit)
+		{
+			item(title=loc.apps_features image=inherit cmd='ms-settings:appsfeatures')
+			item(title=loc.default_apps image=inherit cmd='ms-settings:defaultapps')
+			item(title=loc.optional_features image=inherit cmd='ms-settings:optionalfeatures')
+			item(title=loc.startup image=inherit cmd='ms-settings:startupapps')
+		}
+		menu(title=loc.personalization image=inherit)
+		{
+			item(title=loc.personalization image=inherit cmd='ms-settings:personalization')
+			item(title=loc.lockscreen image=inherit cmd='ms-settings:lockscreen')
+			item(title=loc.background image=inherit cmd='ms-settings:personalization-background')
+			item(title=loc.colors image=inherit cmd='ms-settings:colors')
+			item(title=loc.themes image=inherit cmd='ms-settings:themes')
+			item(title=loc.start image=inherit cmd='ms-settings:personalization-start')
+			item(title=loc.taskbar image=inherit cmd='ms-settings:taskbar')
+		}
+		menu(title=loc.network image=inherit)
+		{
+			item(title=loc.status image=inherit cmd='ms-settings:network-status')
+			item(title=loc.ethernet image=inherit cmd='ms-settings:network-ethernet')
+			item(title=loc.wifi image=inherit cmd='ms-settings:network-wifi')
+			item(title=loc.connections image=inherit cmd='shell:::{7007ACC7-3202-11D1-AAD2-00805FC1270E}')
+		}
+	}
+}
+)nss"
+},
+// v2.3.0-beta.1
 { "imports/my-tools.nss",
 R"nss(/*
 	My Tools: New file and System menus
@@ -168,6 +234,159 @@ menu(type='back|desktop' title=loc.tools_system image=icon.settings)
 	item(title=loc.tools_shut_down image=#c0392b
 		cmd=if(msg(loc.tools_confirm_shut_down, app.name, msg.yesno | msg.warning | msg.defbutton2) == msg.idyes,
 			shell('shutdown.exe', '/s /t 0', 'open')))
+}
+)nss"
+},
+// v2.3.0-beta.1
+{ "imports/taskbar.nss",
+R"nss(menu(type="taskbar" vis=key.shift() or key.lbutton() pos=0 title=app.name image=\uE249)
+{
+	item(title="config" image=\uE10A cmd='"@app.cfg"')
+	item(title="manager" image=\uE0F3 admin cmd='"@app.exe"')
+	item(title="directory" image=\uE0E8 cmd='"@app.dir"')
+	item(title="version\t"+@app.ver vis=label col=1)
+	item(title="docs" image=\uE1C4 cmd='https://abdullah-masood-05.github.io/Shell/')
+	item(title="donate" image=\uE1A7 cmd='https://nilesoft.org/donate')
+}
+// The Apps list you make in Nilesoft Shell Pro (Context Menus page, Taskbar menu)
+// is kept in imports\settings-app-taskbar.nss. While that file exists, its apps
+// are shown instead of the four below.
+$taskbar_apps = path.location(app.cfg) + '\imports\settings-app-taskbar.nss'
+
+menu(where=@(this.count == 0) type="taskbar" image=icon.settings expanded=true)
+{
+	menu(title=loc.apps image=\uE254)
+	{
+		import taskbar_apps
+		item(where=!path.exists(taskbar_apps) title=loc.paint image=\uE116 cmd='mspaint')
+		item(where=!path.exists(taskbar_apps) and path.exists(sys.prog32 + '\Microsoft\Edge\Application\msedge.exe') title=loc.edge image cmd='@sys.prog32\Microsoft\Edge\Application\msedge.exe')
+		item(where=!path.exists(taskbar_apps) title=loc.calculator image=\ue1e7 cmd='calc.exe')
+		item(where=!path.exists(taskbar_apps) title=str.res('regedit.exe,-16') image cmd='regedit.exe')
+	}
+	menu(title=loc.windows image=\uE1FB)
+	{
+		item(title=loc.cascade_windows cmd=command.cascade_windows)
+		item(title=loc.Show_windows_stacked cmd=command.Show_windows_stacked)
+		item(title=loc.Show_windows_side_by_side cmd=command.Show_windows_side_by_side)
+		sep
+		item(title=loc.minimize_all_windows cmd=command.minimize_all_windows)
+		item(title=loc.restore_all_windows cmd=command.restore_all_windows)
+	}
+	item(title=title.desktop image=icon.desktop cmd=command.toggle_desktop)
+	item(title=title.settings image=icon.settings(auto, image.color1) cmd='ms-settings:')
+	item(title=loc.task_manager sep=both image=icon.task_manager cmd='taskmgr.exe')
+	item(title=loc.taskbar_Settings sep=both image=inherit cmd='ms-settings:taskbar')
+	item(vis=key.shift() title=title.exit_explorer cmd=command.restart_explorer)
+}
+)nss"
+},
+// v2.3.0-beta.1
+{ "imports/terminal.nss",
+R"nss(// Not on a library (Documents, Pictures, ... under Libraries): it is a
+// .library-ms file, not a folder, so a terminal cannot start in it.
+menu(type='*' where=(sel.count or wnd.is_taskbar or wnd.is_edit) and !(str.end(sel.raw, '.library-ms') or str.end(sel.path, '.library-ms'))
+	title=title.terminal sep=sep.top image=icon.run_with_powershell)
+{
+	$tip_run_admin=["\xE1A7 Press [SHIFT key] or [RIGHT-CLICK] to run " + this.title + " as administrator", tip.warning, 1.0]
+	$has_admin=key.shift() or key.rbutton()
+
+	item(title=title.command_prompt tip=tip_run_admin admin=has_admin image cmd-prompt=`/K TITLE Command Prompt &ver& PUSHD "@sel.dir"`)
+	item(title=title.windows_powershell admin=has_admin tip=tip_run_admin image cmd-ps=`-noexit -command Set-Location -Path '@sel.dir'`)
+	item(where=package.exists("WindowsTerminal")
+			title=title.Windows_Terminal
+			tip=tip_run_admin
+			admin=has_admin
+			image='@package.path("WindowsTerminal")\WindowsTerminal.exe'
+			cmd="wt.exe"
+			arg=`-d "@sel.path\."`)
+}
+)nss"
+},
+// v2.3.0-beta.3
+{ "imports/file-manage.nss",
+R"nss(menu(where=sel.count>0 type='file|dir|drive|namespace|back' mode="multiple" title=loc.file_manage image=\uE253)
+{
+	menu(separator="after" title=title.copy_path image=icon.copy_path)
+	{
+		item(where=sel.count > 1 title=loc.copy_multiple_paths cmd=command.copy(sel(false, "\n")))
+		item(mode="single" title=@sel.path tip=sel.path cmd=command.copy(sel.path))
+		item(mode="single" type='file' separator="before" where=length(sel.lnk)>0 title=sel.lnk cmd=command.copy(sel.lnk))
+		separator
+		item(mode="single" where=@sel.parent.len>3 title=sel.parent cmd=@command.copy(sel.parent))
+		separator
+		item(mode="single" type='file|dir|back.dir' title=sel.file.name cmd=command.copy(sel.file.name))
+		item(mode="single" type='file' where=sel.file.len != sel.file.title.len title=@sel.file.title cmd=command.copy(sel.file.title))
+		item(mode="single" type='file' where=sel.file.ext.len>0 title=sel.file.ext cmd=command.copy(sel.file.ext))
+	}
+
+	item(mode="single" type="file" title=loc.change_extension image=\uE0B5 cmd=if(input(loc.change_extension, "Type extension"),
+		io.rename(sel.path, path.join(sel.dir, sel.file.title + "." + input.result))))
+
+	menu(separator="after" image=\uE290 title=title.select)
+	{
+		item(title=loc.all image=icon.select_all cmd=command.select_all)
+		item(title=loc.invert image=icon.invert_selection cmd=command.invert_selection)
+		item(title=loc.none image=icon.select_none cmd=command.select_none)
+	}
+
+	// Runs elevated, so takeown makes the administrator account the owner. With
+	// a standard account that is a different user: grant Administrators and the
+	// signed-in user full control, then hand ownership to the signed-in user.
+	// @user.name is filled in here, before elevation, so it names that user.
+	item(type='file|dir|back.dir|drive' title=loc.take_ownership image=[\uE194,#f00] admin
+		cmd args='/K takeown /f "@sel.path" @if(sel.type==1,null,"/r /d y") && icacls "@sel.path" /grant *S-1-5-32-544:F "@user.name":F @if(sel.type==1,"/c /l","/t /c /l /q") && icacls "@sel.path" /setowner "@user.name" @if(sel.type==1,"/c /l","/t /c /l /q")')
+	separator
+	menu(title=loc.show_hide image=icon.show_hidden_files)
+	{
+		item(title=loc.system_files image=inherit cmd='@command.togglehidden')
+		item(title=loc.file_name_extensions image=icon.show_file_extensions cmd='@command.toggleext')
+	}
+
+	menu(type='file|dir|back.dir' mode="single" title=loc.attributes image=icon.properties)
+	{
+		$atrr = io.attributes(sel.path)
+		item(title=loc.hidden checked=io.attribute.hidden(atrr)
+			cmd args='/c ATTRIB @if(io.attribute.hidden(atrr),"-","+")H "@sel.path"' window=hidden)
+
+		item(title=loc.system checked=io.attribute.system(atrr)
+			cmd args='/c ATTRIB @if(io.attribute.system(atrr),"-","+")S "@sel.path"' window=hidden)
+
+		item(title=loc.readonly checked=io.attribute.readonly(atrr)
+			cmd args='/c ATTRIB @if(io.attribute.readonly(atrr),"-","+")R "@sel.path"' window=hidden)
+
+		item(title=loc.archive checked=io.attribute.archive(atrr)
+			cmd args='/c ATTRIB @if(io.attribute.archive(atrr),"-","+")A "@sel.path"' window=hidden)
+		separator
+		item(title=loc.created keys=io.dt.created(sel.path, 'y/m/d') cmd=io.dt.created(sel.path,2000,1,1) vis=label)
+		item(title=loc.modified keys=io.dt.modified(sel.path, 'y/m/d') cmd=io.dt.modified(sel.path,2000,1,1) vis=label)
+		item(title=loc.accessed keys=io.dt.accessed(sel.path, 'y/m/d') cmd=io.dt.accessed(sel.path,2000,1,1) vis=label)
+	}
+
+	menu(mode="single" type='file' find='."dll"|."ocx"' separator="before" title=loc.register_server image=\uea86)
+	{
+		item(title=loc.register admin cmd='regsvr32.exe' args='@sel.path.quote' invoke="multiple")
+		item(title=loc.unregister admin cmd='regsvr32.exe' args='/u @sel.path.quote' invoke="multiple")
+	}
+
+	menu(mode="single" type='back' expanded=true)
+	{
+		menu(separator="before" title=loc.new_folder image=icon.new_folder)
+		{
+			item(title=loc.datetime cmd=io.dir.create(sys.datetime("ymdHMSs")))
+			item(title=loc.guid cmd=io.dir.create(str.guid))
+		}
+
+		menu(title=loc.new_file image=icon.new_file)
+		{
+			$dt = sys.datetime("ymdHMSs")
+			item(title='TXT' cmd=io.file.create('@(dt).txt', 'Hello World!'))
+			item(title='XML' cmd=io.file.create('@(dt).xml', '<root>Hello World!</root>'))
+			item(title='JSON' cmd=io.file.create('@(dt).json', '[]'))
+			item(title='HTML' cmd=io.file.create('@(dt).html', "<html>\n\t<head>\n\t</head>\n\t<body>Hello World!\n\t</body>\n</html>"))
+		}
+	}
+
+	item(where=!wnd.is_desktop title=title.folder_options image=icon.folder_options cmd=command.folder_options)
 }
 )nss"
 },
@@ -252,6 +471,125 @@ menu(type='back|desktop' title=loc.tools_system image=icon.settings)
 	item(title=loc.tools_shut_down image=image.mdl(\uE7E8)
 		cmd=if(msg(loc.tools_confirm_shut_down, app.name, msg.yesno | msg.warning | msg.defbutton2) == msg.idyes,
 			shell('shutdown.exe', '/s /t 0', 'open')))
+}
+)nss"
+},
+// v2.3.2-beta.1
+{ "imports/terminal.nss",
+R"nss(// Not on a library (Documents, Pictures, ... under Libraries): it is a
+// .library-ms file, not a folder, so a terminal cannot start in it.
+menu(type='*' where=(sel.count or wnd.is_taskbar or wnd.is_edit) and !(str.end(sel.raw, '.library-ms') or str.end(sel.path, '.library-ms'))
+	title=title.terminal sep=sep.top image=icon.run_with_powershell)
+{
+	$tip_run_admin=["\xE1A7 Press [SHIFT key] or [RIGHT-CLICK] to run " + this.title + " as administrator", tip.warning, 1.0]
+	$has_admin=key.shift() or key.rbutton()
+
+	item(title=title.command_prompt tip=tip_run_admin admin=has_admin image cmd-prompt=`/K TITLE Command Prompt &ver& PUSHD "@sel.dir"`)
+	item(title=title.windows_powershell admin=has_admin tip=tip_run_admin image cmd-ps=`-noexit -command Set-Location -Path '@sel.dir'`)
+	// PowerShell 7 (pwsh.exe), only when it is installed: the MSI one under Program Files, else
+	// the Microsoft Store one, started through its pwsh.exe alias (the package folder itself
+	// cannot be run from). The Store's own pwsh.exe is only used for the icon.
+	// ProgramW6432 is the 64-bit Program Files even in a 32-bit program, where sys.prog is
+	// Program Files (x86); it is not set on 32-bit Windows, so sys.prog is used there.
+	$prog64 = sys.var('ProgramW6432')
+	$pwsh_msi = if(length(prog64) > 0, prog64, sys.prog) + '\PowerShell\7\pwsh.exe'
+	$pwsh_store = user.localappdata + '\Microsoft\WindowsApps\pwsh.exe'
+	$pwsh = if(path.exists(pwsh_msi), pwsh_msi, if(package.exists("Microsoft.PowerShell_") and path.exists(pwsh_store), pwsh_store, ''))
+	$pwsh_icon = if(pwsh == pwsh_store, package.path("Microsoft.PowerShell_") + '\pwsh.exe', pwsh)
+	item(where=length(pwsh) > 0
+			title='PowerShell 7'
+			tip=tip_run_admin
+			admin=has_admin
+			image=pwsh_icon
+			cmd=pwsh
+			arg=`-NoExit -WorkingDirectory "@sel.dir\."`)
+	item(where=package.exists("WindowsTerminal")
+			title=title.Windows_Terminal
+			tip=tip_run_admin
+			admin=has_admin
+			image='@package.path("WindowsTerminal")\WindowsTerminal.exe'
+			cmd="wt.exe"
+			arg=`-d "@sel.path\."`)
+}
+)nss"
+},
+// v2.3.2-beta.4
+{ "imports/terminal.nss",
+R"nss(// Not on a library (Documents, Pictures, ... under Libraries): it is a
+// .library-ms file, not a folder, so a terminal cannot start in it.
+menu(type='*' where=(sel.count or wnd.is_taskbar or wnd.is_edit) and !(str.end(sel.raw, '.library-ms') or str.end(sel.path, '.library-ms'))
+	title=title.terminal sep=sep.top image=icon.run_with_powershell)
+{
+	$tip_run_admin=["\xE1A7 Press [SHIFT key] or [RIGHT-CLICK] to run " + this.title + " as administrator", tip.warning, 1.0]
+	$has_admin=key.shift() or key.rbutton()
+
+	item(title=title.command_prompt tip=tip_run_admin admin=has_admin image cmd-prompt=`/K TITLE Command Prompt &ver& PUSHD "@sel.dir"`)
+	item(title=title.windows_powershell admin=has_admin tip=tip_run_admin image cmd-ps=`-noexit -command Set-Location -Path '@sel.dir'`)
+	// PowerShell 7 (pwsh.exe), only when it is installed: the MSI one under Program Files, else
+	// the Microsoft Store one, started through its pwsh.exe alias (the package folder itself
+	// cannot be run from). For the Store one the icon comes from the executable its
+	// manifest names, or its logo if that file is not there (#21).
+	// ProgramW6432 is the 64-bit Program Files even in a 32-bit program, where sys.prog is
+	// Program Files (x86); it is not set on 32-bit Windows, so sys.prog is used there.
+	$prog64 = sys.var('ProgramW6432')
+	$pwsh_msi = if(length(prog64) > 0, prog64, sys.prog) + '\PowerShell\7\pwsh.exe'
+	$pwsh_store = user.localappdata + '\Microsoft\WindowsApps\pwsh.exe'
+	$pwsh = if(path.exists(pwsh_msi), pwsh_msi, if(package.exists("Microsoft.PowerShell_") and path.exists(pwsh_store), pwsh_store, ''))
+	$pwsh_icon = if(pwsh == pwsh_store, if(path.exists(package.executable("Microsoft.PowerShell_")), package.executable("Microsoft.PowerShell_"), package.square44("Microsoft.PowerShell_")), pwsh)
+	item(where=length(pwsh) > 0
+			title='PowerShell 7'
+			tip=tip_run_admin
+			admin=has_admin
+			image=pwsh_icon
+			cmd=pwsh
+			arg=`-NoExit -WorkingDirectory "@sel.dir\."`)
+	item(where=package.exists("WindowsTerminal")
+			title=title.Windows_Terminal
+			tip=tip_run_admin
+			admin=has_admin
+			image='@package.path("WindowsTerminal")\WindowsTerminal.exe'
+			cmd="wt.exe"
+			arg=`-d "@sel.path\."`)
+}
+)nss"
+},
+// v2.3.2
+{ "imports/terminal.nss",
+R"nss(// Not on a library (Documents, Pictures, ... under Libraries): it is a
+// .library-ms file, not a folder, so a terminal cannot start in it.
+menu(type='*' where=(sel.count or wnd.is_taskbar or wnd.is_edit) and !(str.end(sel.raw, '.library-ms') or str.end(sel.path, '.library-ms'))
+	title=title.terminal sep=sep.top image=icon.run_with_powershell)
+{
+	$tip_run_admin=["\xE1A7 Press [SHIFT key] or [RIGHT-CLICK] to run " + this.title + " as administrator", tip.warning, 1.0]
+	$has_admin=key.shift() or key.rbutton()
+
+	item(title=title.command_prompt tip=tip_run_admin admin=has_admin image cmd-prompt=`/K TITLE Command Prompt &ver& PUSHD "@sel.dir"`)
+	item(title=title.windows_powershell admin=has_admin tip=tip_run_admin image cmd-ps=`-noexit -command Set-Location -Path '@sel.dir'`)
+	// PowerShell 7 (pwsh.exe), only when it is installed: the MSI one under Program Files, else
+	// the Microsoft Store one, started through its pwsh.exe alias (the package folder itself
+	// cannot be run from). For the Store one the icon is the pwsh.exe in its
+	// package folder, chosen the same way as the command, not by comparing paths (#21).
+	// ProgramW6432 is the 64-bit Program Files even in a 32-bit program, where sys.prog is
+	// Program Files (x86); it is not set on 32-bit Windows, so sys.prog is used there.
+	$prog64 = sys.var('ProgramW6432')
+	$pwsh_msi = if(length(prog64) > 0, prog64, sys.prog) + '\PowerShell\7\pwsh.exe'
+	$pwsh_store = user.localappdata + '\Microsoft\WindowsApps\pwsh.exe'
+	$pwsh = if(path.exists(pwsh_msi), pwsh_msi, if(package.exists("Microsoft.PowerShell_") and path.exists(pwsh_store), pwsh_store, ''))
+	$pwsh_icon = if(path.exists(pwsh_msi), pwsh_msi, package.path("Microsoft.PowerShell_") + '\pwsh.exe')
+	item(where=length(pwsh) > 0
+			title='PowerShell 7'
+			tip=tip_run_admin
+			admin=has_admin
+			image=pwsh_icon
+			cmd=pwsh
+			arg=`-NoExit -WorkingDirectory "@sel.dir\."`)
+	item(where=package.exists("WindowsTerminal")
+			title=title.Windows_Terminal
+			tip=tip_run_admin
+			admin=has_admin
+			image='@package.path("WindowsTerminal")\WindowsTerminal.exe'
+			cmd="wt.exe"
+			arg=`-d "@sel.path\."`)
 }
 )nss"
 },
