@@ -39,16 +39,16 @@
 	menu(type='file|dir|back.dir' mode="single" title=loc.attributes image=icon.properties)
 	{
 		$atrr = io.attributes(sel.path)
-		item(title=loc.hidden checked=io.attribute.hidden(atrr)
+		item(title=loc.attr_hidden checked=io.attribute.hidden(atrr)
 			cmd args='/c ATTRIB @if(io.attribute.hidden(atrr),"-","+")H "@sel.path"' window=hidden)
 
-		item(title=loc.system checked=io.attribute.system(atrr)
+		item(title=loc.attr_system checked=io.attribute.system(atrr)
 			cmd args='/c ATTRIB @if(io.attribute.system(atrr),"-","+")S "@sel.path"' window=hidden)
 
-		item(title=loc.readonly checked=io.attribute.readonly(atrr)
+		item(title=loc.attr_readonly checked=io.attribute.readonly(atrr)
 			cmd args='/c ATTRIB @if(io.attribute.readonly(atrr),"-","+")R "@sel.path"' window=hidden)
 
-		item(title=loc.archive checked=io.attribute.archive(atrr)
+		item(title=loc.attr_archive checked=io.attribute.archive(atrr)
 			cmd args='/c ATTRIB @if(io.attribute.archive(atrr),"-","+")A "@sel.path"' window=hidden)
 		separator
 		item(title=loc.created keys=io.dt.created(sel.path, 'y/m/d') cmd=io.dt.created(sel.path,2000,1,1) vis=label)
