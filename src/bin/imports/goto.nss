@@ -26,7 +26,7 @@ menu(type='*' where=window.is_taskbar||sel.count mode=mode.multiple title=title.
 	menu(where=sys.ver.major >= 10 title=title.settings sep=sep.before image=\uE0F3)
 	{
 		// https://docs.microsoft.com/en-us/windows/uwp/launch-resume/launch-settings-app
-		item(title=loc.system image=inherit cmd='ms-settings:')
+		item(title=loc.system image=inherit cmd='ms-settings:system')
 		item(title=loc.about image=inherit cmd='ms-settings:about')
 		item(title=loc.your_info image=inherit cmd='ms-settings:yourinfo')
 		item(title=loc.system_info image=inherit cmd-line='/K systeminfo')

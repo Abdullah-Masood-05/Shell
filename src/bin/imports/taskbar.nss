@@ -14,7 +14,7 @@ $taskbar_apps = path.location(app.cfg) + '\imports\settings-app-taskbar.nss'
 
 menu(where=@(this.count == 0) type="taskbar" image=icon.settings expanded=true)
 {
-	menu(title=loc.apps image=\uE254)
+	menu(title=loc.win_apps image=\uE254)
 	{
 		import taskbar_apps
 		item(where=!path.exists(taskbar_apps) title=loc.paint image=\uE116 cmd='mspaint')
