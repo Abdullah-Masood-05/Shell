@@ -101,10 +101,11 @@ std::string englishName(std::string_view file)
         const char *file, *name;
     } names[] = {
         { "ar", "Arabic" },        { "de-DE", "German" },       { "en", "English" },
-        { "es-ES", "Spanish" },    { "it", "Italian" },         { "ja", "Japanese" },
-        { "ko", "Korean" },        { "nl", "Dutch" },           { "no", "Norwegian" },
-        { "pt-BR", "Portuguese" }, { "ro", "Romanian" },        { "ru", "Russian" },
-        { "sl", "Slovenian" },     { "tr", "Turkish" },         { "uk", "Ukrainian" },
+        { "es-ES", "Spanish" },    { "fr-FR", "French" },       { "it", "Italian" },
+        { "ja", "Japanese" },      { "ko", "Korean" },          { "nl", "Dutch" },
+        { "no", "Norwegian" },     { "pt-BR", "Portuguese" },   { "ro", "Romanian" },
+        { "ru", "Russian" },       { "sl", "Slovenian" },       { "tr", "Turkish" },
+        { "uk", "Ukrainian" },
         { "zh-CN", "Simplified Chinese" }, { "zh-TW", "Traditional Chinese" },
     };
     for (const auto &n : names)
