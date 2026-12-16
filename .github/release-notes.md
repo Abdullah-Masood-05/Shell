@@ -34,4 +34,4 @@ Report problems at https://github.com/NilesoftShellPro/Shell/issues and include 
 
 ## Credits
 
-Nilesoft Shell is created by Moudey and Nilesoft and released under the MIT License. Many fixes were ported, with credit in each commit, from the opj161, TCNOco, arvaidasre, iMAboud and iGerman00 forks and from pull requests to Nilesoft Shell by YESNLars, haoze-evolluling, xiaobsh, denismattos, v4806, jtabox, loliri and MissinLinkk05551.
+Nilesoft Shell is created by Moudey and Nilesoft and released under the MIT License. Many fixes were ported, with credit in each commit, from the opj161, TCNOco, arvaidasre and iGerman00 forks and from pull requests to Nilesoft Shell by YESNLars, haoze-evolluling, xiaobsh, denismattos, v4806, jtabox, loliri and MissinLinkk05551.
