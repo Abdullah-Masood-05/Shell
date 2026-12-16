@@ -1,9 +1,9 @@
 /*
-Português do Brasil
+Portuguese (Brazil) — Português (Brasil)
 by: github.com/marciozomb13
 */
 
-xxx="Bem-vindo"
+xxx="Bem-vindo em português"
 // shell.nss
 pin_unpin="Fixar/Desafixar"
 
@@ -14,36 +14,36 @@ windows_notepad="Bloco de Notas"
 
 // file-manage.nss
 file_manage="Gerenciamento de arquivos"
-copy_multiple_paths='Copiar (@sel.count) itens selecionados'
-all="Todos"
-invert="Inverter"
-none="Nenhum"
+copy_multiple_paths='Copiar os caminhos dos @sel.count itens selecionados'
+all="Selecionar tudo"
+invert="Inverter seleção"
+none="Selecionar nenhum"
 change_extension="Alterar extensão"
 take_ownership="Obter propriedade"
 show_hide="Mostrar/Ocultar"
 system_files="Arquivos de sistema"
-file_name_extensions="Extensões de arquivos"
+file_name_extensions="Extensões de nomes de arquivos"
 attributes="Atributos"
-register_server="Servidor de Registro"
+register_server="Registro do servidor"
 register="Registrar"
 unregister="Remover registro"
-hidden="Oculto"
-system="Sistema"
-readonly="Somente leitura"
-archive="Arquivo compactado"
+attr_hidden="Oculto"
+attr_system="Sistema"
+attr_readonly="Somente leitura"
+attr_archive="Arquivo morto"
 created="Criado"
 modified="Modificado"
 accessed="Acessado"
-new_folder="Nova Pasta"
-new_file="Novo Arquivo"
-datetime="Data/Hora"
-guid="GUID"
+new_folder="Nova pasta"
+new_file="Novo arquivo"
+datetime="Nome: data e hora"
+guid="Nome: GUID"
 
 // goto.nss: Go to > Folder
 goto_windows="Windows"
-goto_system="Sistema"
+goto_system="System32"
 goto_program_files="Program Files"
-goto_program_files_x86="Program Files x86"
+goto_program_files_x86="Program Files (x86)"
 goto_programdata="ProgramData"
 goto_applications="Aplicativos"
 goto_users="Usuários"
@@ -62,7 +62,7 @@ all_control_panel_items="Todos os Itens do Painel de Controle"
 system="Sistema"
 about="Sobre"
 your_info="Suas informações"
-system_info="Informações do sistema"
+system_info="Informações do sistema (CMD)"
 search="Pesquisa"
 usb="USB"
 windows_update="Windows Update"
@@ -82,18 +82,20 @@ taskbar="Barra de Tarefas"
 network="Rede e internet"
 status="Status"
 ethernet="Ethernet"
-wifi="WLAN"
+wifi="Wi-Fi"
 connections="Conexões de rede"
 
+// terminal.nss
+tip_run_as_admin=this.title + ": segure SHIFT ou CLIQUE COM O BOTÃO DIREITO para executar como administrador"
 
 // taskbar.nss
-apps="Apps"
+win_apps="Aplicativos"
 paint="Paint"
 edge="Edge"
 calculator="Calculadora"
 windows="Janelas"
 cascade_windows="Janelas em cascata"
-Show_windows_stacked="Mostrar janelas em empilhadas"
+Show_windows_stacked="Mostrar janelas empilhadas"
 Show_windows_side_by_side="Mostrar janelas lado a lado"
 minimize_all_windows="Minimizar todas as janelas"
 restore_all_windows="Restaurar todas as janelas"
