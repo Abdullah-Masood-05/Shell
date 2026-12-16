@@ -973,7 +973,10 @@ namespace Nilesoft
 			{
 				auto attr = ::GetFileAttributesW(path.data());
 				if(IsFile(attr))
+				{
+					ClearReadOnly(path.data(), attr);
 					return ::DeleteFileW(path.data()) != 0;
+				}
 				else if(IsDirectory(attr))
 				{
 					if(recursive && !(attr & FILE_ATTRIBUTE_REPARSE_POINT))
@@ -983,9 +986,19 @@ namespace Nilesoft
 							return false;
 						DeleteDirectoryContents(std::wstring(path));
 					}
+					ClearReadOnly(path.data(), attr);
 					return ::RemoveDirectoryW(path.data()) != 0;
 				}
 				return false;
+			}
+
+			// DeleteFileW and RemoveDirectoryW fail with access denied on a read-only
+			// item, so clear that one attribute first (issue #33). A link is
+			// left alone: SetFileAttributesW would follow it and change its target.
+			static void ClearReadOnly(const wchar_t *path, DWORD attr)
+			{
+				if((attr & FILE_ATTRIBUTE_READONLY) && !(attr & FILE_ATTRIBUTE_REPARSE_POINT))
+					::SetFileAttributesW(path, attr & ~FILE_ATTRIBUTE_READONLY);
 			}
 
 			// Removes everything inside dir, depth first. Reparse points are removed
@@ -1014,10 +1027,12 @@ namespace Nilesoft
 					{
 						if(!(fd.dwFileAttributes & FILE_ATTRIBUTE_REPARSE_POINT))
 							DeleteDirectoryContents(child);
+						ClearReadOnly(child.c_str(), fd.dwFileAttributes);
 						::RemoveDirectoryW(child.c_str());
 					}
 					else
 					{
+						ClearReadOnly(child.c_str(), fd.dwFileAttributes);
 						::DeleteFileW(child.c_str());
 					}
 				} while(::FindNextFileW(hFind, &fd));
