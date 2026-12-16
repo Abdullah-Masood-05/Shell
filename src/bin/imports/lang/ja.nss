@@ -1,49 +1,49 @@
 /*
-Japanese
+Japanese — 日本語
 by: github.com/maboroshin
 */
 
-xxx="ようこそ"
+xxx="日本語へようこそ"
 // shell.nss
 pin_unpin="ピン留め/外す"
 
 // develop.nss
-develop="開発(&D)"
+develop="開発"
 editors="エディター"
-windows_notepad="Windows メモ帳"
+windows_notepad="メモ帳"
 
 // file-manage.nss
 file_manage="ファイル管理"
-copy_multiple_paths='選択済みの (@sel.count) 項目をコピー'
-all="すべて"
-invert="反転"
-none="なし"
+copy_multiple_paths='選択した @sel.count 個の項目のパスをコピー'
+all="すべて選択"
+invert="選択の切り替え"
+none="選択の解除"
 change_extension="拡張子を変更"
 take_ownership="所有権の取得"
 show_hide="表示/非表示"
 system_files="システムファイル"
-file_name_extensions="ファイルの拡張子"
+file_name_extensions="ファイル名拡張子"
 attributes="属性"
 register_server="サーバー登録"
 register="登録"
 unregister="登録解除"
-hidden="隠し"
-system="システム"
-readonly="読み取り専用"
-archive="アーカイブ"
+attr_hidden="隠し"
+attr_system="システム"
+attr_readonly="読み取り専用"
+attr_archive="アーカイブ"
 created="作成日時"
 modified="更新日時"
 accessed="アクセス日時"
-new_folder="新しいフォルダ"
+new_folder="新しいフォルダー"
 new_file="新しいファイル"
-datetime="日時"
-guid="GUID"
+datetime="名前: 日付と時刻"
+guid="名前: GUID"
 
 // goto.nss: Go to > Folder
 goto_windows="Windows"
-goto_system="システム"
+goto_system="System32"
 goto_program_files="Program Files"
-goto_program_files_x86="Program Files x86"
+goto_program_files_x86="Program Files (x86)"
 goto_programdata="ProgramData"
 goto_applications="アプリケーション"
 goto_users="ユーザー"
@@ -58,17 +58,17 @@ goto_temp="Temp"
 
 // goto.nss
 folder="フォルダー"
-all_control_panel_items="コントロールパネル全項目"
+all_control_panel_items="すべてのコントロール パネル項目"
 system="システム"
-about="情報"
+about="バージョン情報"
 your_info="ユーザーの情報"
-system_info="システムの情報"
+system_info="システム情報 (CMD)"
 search="検索"
 usb="USB"
 windows_update="Windows Update"
 windows_defender="Windows セキュリティ"
 apps="アプリ"
-apps_features="アプリと機能"
+apps_features="インストールされているアプリ"
 default_apps="既定のアプリ"
 optional_features="オプション機能"
 startup="スタートアップ"
@@ -79,15 +79,17 @@ colors="色"
 themes="テーマ"
 start="スタート"
 taskbar="タスクバー"
-network="ネットワーク"
+network="ネットワークとインターネット"
 status="状態"
 ethernet="イーサネット"
-wifi="WiFi"
+wifi="Wi-Fi"
 connections="ネットワーク接続"
 
+// terminal.nss
+tip_run_as_admin=this.title + ": SHIFT を押しながらクリック、または右クリックで管理者として実行"
 
 // taskbar.nss
-apps="アプリ"
+win_apps="アプリ"
 paint="ペイント"
 edge="Edge"
 calculator="電卓"
@@ -102,7 +104,7 @@ taskbar_Settings="タスクバーの設定"
 
 // my-tools.nss
 tools_copy="コピー"
-tools_copy_paths='(@sel.count) 個のパスをコピー'
+tools_copy_paths='@sel.count 個のパスをコピー'
 tools_new_file="新しいファイル"
 tools_new_txt="テキスト ファイル (.txt)"
 tools_new_md="Markdown (.md)"
