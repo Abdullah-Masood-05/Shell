@@ -265,7 +265,7 @@ msgstr "النسخ الاحتياطية"
 msgid "Version {}"
 msgstr "الإصدار {}"
 
-#: ui/components/sidebar.slint:215 ui/pages/home.slint:175 src/AppController.cpp:588
+#: ui/components/sidebar.slint:215 ui/pages/home.slint:175 src/AppController.cpp:590
 msgid "Checking status…"
 msgstr "جارٍ التحقق من الحالة…"
 
@@ -571,7 +571,7 @@ msgstr "مظهر قوائم Shell، وألوانها، وخطوطها، وتأث
 msgid "Couldn't read your config"
 msgstr "تعذرت قراءة التكوين"
 
-#: ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/rules.slint:162 src/AppController.cpp:602
+#: ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/rules.slint:162 src/AppController.cpp:604
 msgid "Try again"
 msgstr "إعادة المحاولة"
 
@@ -2573,7 +2573,7 @@ msgstr "إعادة تعيين التكوين"
 msgid "Puts the default menu files back. Your current files are saved in Backups first, so you can undo it."
 msgstr "يعيد ملفات القائمة الافتراضية. يتم حفظ ملفاتك الحالية في النسخ الاحتياطية أولًا، لذا يمكنك التراجع عن ذلك."
 
-#: ui/pages/preferences.slint:307 src/AppController.cpp:807
+#: ui/pages/preferences.slint:307 src/AppController.cpp:809
 msgid "The default files are back"
 msgstr "تمت استعادة الملفات الافتراضية"
 
@@ -2852,7 +2852,7 @@ msgstr "خرج shell.exe بالرمز {}."
 msgid "Registered for you"
 msgstr "مسجّل لك"
 
-#: src/AppController.cpp:131 src/AppController.cpp:701
+#: src/AppController.cpp:131 src/AppController.cpp:703
 msgid "Registered for all users"
 msgstr "مسجّل لجميع المستخدمين"
 
@@ -3019,131 +3019,131 @@ msgctxt "Language"
 msgid "Auto"
 msgstr "تلقائي"
 
-#: src/AppController.cpp:576 src/SnippetsController.cpp:228
+#: src/AppController.cpp:578 src/SnippetsController.cpp:228
 msgid "shell.exe was not found"
 msgstr "لم يتم العثور على shell.exe"
 
-#: src/AppController.cpp:577
+#: src/AppController.cpp:579
 msgid "Install Nilesoft Shell, or put NilesoftShellPro.exe next to shell.exe."
 msgstr "ثبّت Nilesoft Shell، أو ضع NilesoftShellPro.exe بجوار shell.exe."
 
-#: src/AppController.cpp:581
+#: src/AppController.cpp:583
 msgid "Nilesoft Shell was not found"
 msgstr "لم يتم العثور على Nilesoft Shell"
 
-#: src/AppController.cpp:582
+#: src/AppController.cpp:584
 msgid "NilesoftShellPro.exe looks for shell.exe next to itself and next to the registered shell.dll."
 msgstr "يبحث NilesoftShellPro.exe عن shell.exe بجواره وبجوار shell.dll المسجل."
 
-#: src/AppController.cpp:583 src/EditorController.cpp:356
+#: src/AppController.cpp:585 src/EditorController.cpp:356
 msgid "Not found"
 msgstr "غير موجود"
 
-#: src/AppController.cpp:602 src/AppController.cpp:605
+#: src/AppController.cpp:604 src/AppController.cpp:607
 msgid "Couldn't read the Shell status"
 msgstr "تعذرت قراءة حالة Shell"
 
-#: src/AppController.cpp:687 src/AppController.cpp:729
+#: src/AppController.cpp:689 src/AppController.cpp:731
 msgid "Restarting Explorer…"
 msgstr "جارٍ إعادة تشغيل المستكشف…"
 
-#: src/AppController.cpp:687
+#: src/AppController.cpp:689
 msgid "Explorer restarted"
 msgstr "تمت إعادة تشغيل المستكشف"
 
-#: src/AppController.cpp:689
+#: src/AppController.cpp:691
 msgid "Registering for you…"
 msgstr "جارٍ التسجيل لك…"
 
-#: src/AppController.cpp:689
+#: src/AppController.cpp:691
 msgid "Shell is enabled for you"
 msgstr "تم تمكين Shell لك"
 
-#: src/AppController.cpp:690
+#: src/AppController.cpp:692
 msgid "Restart Explorer to load it everywhere."
 msgstr "أعد تشغيل المستكشف لتحميله في كل مكان."
 
-#: src/AppController.cpp:694
+#: src/AppController.cpp:696
 msgid "Unregistering…"
 msgstr "جارٍ إلغاء التسجيل…"
 
-#: src/AppController.cpp:694
+#: src/AppController.cpp:696
 msgid "Shell is disabled for you"
 msgstr "تم تعطيل Shell لك"
 
-#: src/AppController.cpp:695 src/AppController.cpp:706
+#: src/AppController.cpp:697 src/AppController.cpp:708
 msgid "Restart Explorer to unload it."
 msgstr "أعد تشغيل المستكشف لإلغاء تحميله."
 
-#: src/AppController.cpp:697
+#: src/AppController.cpp:699
 msgid "Creating your config…"
 msgstr "جارٍ إنشاء التكوين…"
 
-#: src/AppController.cpp:697
+#: src/AppController.cpp:699
 msgid "Personal config created"
 msgstr "تم إنشاء التكوين الشخصي"
 
-#: src/AppController.cpp:698
+#: src/AppController.cpp:700
 msgid "Shell now reads it from %APPDATA%\\Nilesoft\\Shell."
 msgstr "يقرأه Shell الآن من %APPDATA%\\Nilesoft\\Shell."
 
-#: src/AppController.cpp:700 src/AppController.cpp:705 src/AppController.cpp:710 src/UpdateController.cpp:943
+#: src/AppController.cpp:702 src/AppController.cpp:707 src/AppController.cpp:712 src/UpdateController.cpp:943
 msgid "Waiting for administrator approval…"
 msgstr "في انتظار موافقة المسؤول…"
 
-#: src/AppController.cpp:701
+#: src/AppController.cpp:703
 msgid "Restart Explorer to load it."
 msgstr "أعد تشغيل المستكشف لتحميله."
 
-#: src/AppController.cpp:706
+#: src/AppController.cpp:708
 msgid "Unregistered for all users"
 msgstr "تم إلغاء التسجيل لجميع المستخدمين"
 
-#: src/AppController.cpp:711
+#: src/AppController.cpp:713
 msgid "Only this copy is registered now"
 msgstr "هذه النسخة فقط مسجلة الآن"
 
-#: src/AppController.cpp:711
+#: src/AppController.cpp:713
 msgid "Explorer was restarted."
 msgstr "تمت إعادة تشغيل المستكشف."
 
-#: src/AppController.cpp:732
+#: src/AppController.cpp:734
 msgid "Registered, but Explorer didn't restart: {}"
 msgstr "تم التسجيل، لكن لم تتم إعادة تشغيل المستكشف: {}"
 
-#: src/AppController.cpp:739
+#: src/AppController.cpp:741
 msgid "Another copy is still registered: {}. Uninstall it from Settings > Apps, then try again."
 msgstr "لا تزال نسخة أخرى مسجلة: {}. ألغِ تثبيتها من الإعدادات > التطبيقات، ثم حاول مرة أخرى."
 
-#: src/AppController.cpp:746 src/UpdateController.cpp:970
+#: src/AppController.cpp:748 src/UpdateController.cpp:970
 msgid "The administrator prompt was cancelled. Nothing was changed."
 msgstr "تم إلغاء مطالبة المسؤول. لم يتم تغيير أي شيء."
 
-#: src/AppController.cpp:747
+#: src/AppController.cpp:749
 msgid "Cancelled"
 msgstr "تم الإلغاء"
 
-#: src/AppController.cpp:752
+#: src/AppController.cpp:754
 msgid "That didn't work"
 msgstr "لم ينجح ذلك"
 
-#: src/AppController.cpp:771
+#: src/AppController.cpp:773
 msgid "Putting the default files back…"
 msgstr "جارٍ إرجاع الملفات الافتراضية…"
 
-#: src/AppController.cpp:782
+#: src/AppController.cpp:784
 msgid "Before reset to defaults"
 msgstr "قبل إعادة التعيين إلى الإعدادات الافتراضية"
 
-#: src/AppController.cpp:783
+#: src/AppController.cpp:785
 msgid "Your current files couldn't be saved in Backups, so nothing was reset: {}"
 msgstr "تعذّر حفظ ملفاتك الحالية في النسخ الاحتياطية، لذا لم تتم إعادة تعيين أي شيء: {}"
 
-#: src/AppController.cpp:807
+#: src/AppController.cpp:809
 msgid "Your previous files are saved in Backups."
 msgstr "ملفاتك السابقة محفوظة في النسخ الاحتياطية."
 
-#: src/AppController.cpp:810
+#: src/AppController.cpp:812
 msgid "The reset didn't work"
 msgstr "لم تنجح إعادة التعيين"
 
@@ -4618,7 +4618,7 @@ msgstr "(بلا عنوان)"
 msgid "(title from an expression)"
 msgstr "(عنوان من تعبير)"
 
-#: src/MenuBuilderController.cpp:291 src/MenuBuilderController.cpp:539 src/MenuLanguage.cpp:127 src/OpenWithController.cpp:490 src/OpenWithController.cpp:1102 src/PendingChanges.cpp:193 src/PendingChanges.cpp:207 src/ShellOverrides.cpp:290 src/ShellOverrides.cpp:299 src/SnippetsController.cpp:934
+#: src/MenuBuilderController.cpp:291 src/MenuBuilderController.cpp:539 src/MenuLanguage.cpp:128 src/OpenWithController.cpp:490 src/OpenWithController.cpp:1102 src/PendingChanges.cpp:193 src/PendingChanges.cpp:207 src/ShellOverrides.cpp:290 src/ShellOverrides.cpp:299 src/SnippetsController.cpp:934
 msgid "Couldn't read {}: {}"
 msgstr "تعذرت قراءة {}: {}"
 
@@ -6464,29 +6464,29 @@ msgstr "تعيين كخلفية لسطح المكتب"
 msgid "Restore previous versions"
 msgstr "استعادة الإصدارات السابقة"
 
-#~ msgid "Shown for a {} file."
-#~ msgstr "يظهر لملف {}."
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "تم الاحتفاظ بتغييراتك. قارن ملفًا بالإصدار الجديد، أو استخدم الإصدار الجديد بدلاً منه. يتم حفظ نسختك في النسخ الاحتياطية أولاً."
 
 #~ msgid "(set when the menu opens)"
 #~ msgstr "(يُحدَّد عند فتح القائمة)"
 
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "يتبع الخيار التلقائي لغة عرض Windows، وهي حاليًا {}. يُطبَّق التغيير فورًا."
-
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "تم الاحتفاظ بتغييراتك. قارن ملفًا بالإصدار الجديد، أو استخدم الإصدار الجديد بدلاً منه. يتم حفظ نسختك في النسخ الاحتياطية أولاً."
-
 #~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
 #~ msgstr "عناصر Windows التي أخفيتها أو أعدت تسميتها أو نقلتها في صفحة خريطة القوائم."
-
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "عناصر المقتطف مميزة باللون الأزرق؛ أما العناصر الرمادية فموجودة بالفعل في القائمة."
 
 #~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
 #~ msgstr "‏{} مرفق مع Shell. بمجرد تغييره هنا، تحتفظ التحديثات بنسختك وتعرض مقارنتها بالنسخة الجديدة."
 
-#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
-#~ msgstr "لا يضيف هذا المقتطف عناصر خاصة به: فهو يغيّر عناصر أخرى أو يخفيها، أو يعمل في مكان آخر. هذه هي تعليماته البرمجية."
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "يتبع الخيار التلقائي لغة عرض Windows، وهي حاليًا {}. يُطبَّق التغيير فورًا."
 
 #~ msgid "No preview ({}). This is the snippet's code."
 #~ msgstr "لا توجد معاينة ({}). هذه هي التعليمات البرمجية للمقتطف."
+
+#~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
+#~ msgstr "لا يضيف هذا المقتطف عناصر خاصة به: فهو يغيّر عناصر أخرى أو يخفيها، أو يعمل في مكان آخر. هذه هي تعليماته البرمجية."
+
+#~ msgid "Shown for a {} file."
+#~ msgstr "يظهر لملف {}."
+
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "عناصر المقتطف مميزة باللون الأزرق؛ أما العناصر الرمادية فموجودة بالفعل في القائمة."

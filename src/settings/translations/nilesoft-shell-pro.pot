@@ -255,7 +255,7 @@ msgstr ""
 msgid "Version {}"
 msgstr ""
 
-#: ui/components/sidebar.slint:215 ui/pages/home.slint:175 src/AppController.cpp:588
+#: ui/components/sidebar.slint:215 ui/pages/home.slint:175 src/AppController.cpp:590
 msgid "Checking status…"
 msgstr ""
 
@@ -561,7 +561,7 @@ msgstr ""
 msgid "Couldn't read your config"
 msgstr ""
 
-#: ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/rules.slint:162 src/AppController.cpp:602
+#: ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/rules.slint:162 src/AppController.cpp:604
 msgid "Try again"
 msgstr ""
 
@@ -2543,7 +2543,7 @@ msgstr ""
 msgid "Puts the default menu files back. Your current files are saved in Backups first, so you can undo it."
 msgstr ""
 
-#: ui/pages/preferences.slint:307 src/AppController.cpp:807
+#: ui/pages/preferences.slint:307 src/AppController.cpp:809
 msgid "The default files are back"
 msgstr ""
 
@@ -2822,7 +2822,7 @@ msgstr ""
 msgid "Registered for you"
 msgstr ""
 
-#: src/AppController.cpp:131 src/AppController.cpp:701
+#: src/AppController.cpp:131 src/AppController.cpp:703
 msgid "Registered for all users"
 msgstr ""
 
@@ -2974,131 +2974,131 @@ msgctxt "Language"
 msgid "Auto"
 msgstr ""
 
-#: src/AppController.cpp:576 src/SnippetsController.cpp:228
+#: src/AppController.cpp:578 src/SnippetsController.cpp:228
 msgid "shell.exe was not found"
 msgstr ""
 
-#: src/AppController.cpp:577
+#: src/AppController.cpp:579
 msgid "Install Nilesoft Shell, or put NilesoftShellPro.exe next to shell.exe."
 msgstr ""
 
-#: src/AppController.cpp:581
+#: src/AppController.cpp:583
 msgid "Nilesoft Shell was not found"
 msgstr ""
 
-#: src/AppController.cpp:582
+#: src/AppController.cpp:584
 msgid "NilesoftShellPro.exe looks for shell.exe next to itself and next to the registered shell.dll."
 msgstr ""
 
-#: src/AppController.cpp:583 src/EditorController.cpp:356
+#: src/AppController.cpp:585 src/EditorController.cpp:356
 msgid "Not found"
 msgstr ""
 
-#: src/AppController.cpp:602 src/AppController.cpp:605
+#: src/AppController.cpp:604 src/AppController.cpp:607
 msgid "Couldn't read the Shell status"
 msgstr ""
 
-#: src/AppController.cpp:687 src/AppController.cpp:729
+#: src/AppController.cpp:689 src/AppController.cpp:731
 msgid "Restarting Explorer…"
 msgstr ""
 
-#: src/AppController.cpp:687
+#: src/AppController.cpp:689
 msgid "Explorer restarted"
 msgstr ""
 
-#: src/AppController.cpp:689
+#: src/AppController.cpp:691
 msgid "Registering for you…"
 msgstr ""
 
-#: src/AppController.cpp:689
+#: src/AppController.cpp:691
 msgid "Shell is enabled for you"
 msgstr ""
 
-#: src/AppController.cpp:690
+#: src/AppController.cpp:692
 msgid "Restart Explorer to load it everywhere."
 msgstr ""
 
-#: src/AppController.cpp:694
+#: src/AppController.cpp:696
 msgid "Unregistering…"
 msgstr ""
 
-#: src/AppController.cpp:694
+#: src/AppController.cpp:696
 msgid "Shell is disabled for you"
 msgstr ""
 
-#: src/AppController.cpp:695 src/AppController.cpp:706
+#: src/AppController.cpp:697 src/AppController.cpp:708
 msgid "Restart Explorer to unload it."
 msgstr ""
 
-#: src/AppController.cpp:697
+#: src/AppController.cpp:699
 msgid "Creating your config…"
 msgstr ""
 
-#: src/AppController.cpp:697
+#: src/AppController.cpp:699
 msgid "Personal config created"
 msgstr ""
 
-#: src/AppController.cpp:698
+#: src/AppController.cpp:700
 msgid "Shell now reads it from %APPDATA%\\Nilesoft\\Shell."
 msgstr ""
 
-#: src/AppController.cpp:700 src/AppController.cpp:705 src/AppController.cpp:710 src/UpdateController.cpp:943
+#: src/AppController.cpp:702 src/AppController.cpp:707 src/AppController.cpp:712 src/UpdateController.cpp:943
 msgid "Waiting for administrator approval…"
 msgstr ""
 
-#: src/AppController.cpp:701
+#: src/AppController.cpp:703
 msgid "Restart Explorer to load it."
 msgstr ""
 
-#: src/AppController.cpp:706
+#: src/AppController.cpp:708
 msgid "Unregistered for all users"
 msgstr ""
 
-#: src/AppController.cpp:711
+#: src/AppController.cpp:713
 msgid "Only this copy is registered now"
 msgstr ""
 
-#: src/AppController.cpp:711
+#: src/AppController.cpp:713
 msgid "Explorer was restarted."
 msgstr ""
 
-#: src/AppController.cpp:732
+#: src/AppController.cpp:734
 msgid "Registered, but Explorer didn't restart: {}"
 msgstr ""
 
-#: src/AppController.cpp:739
+#: src/AppController.cpp:741
 msgid "Another copy is still registered: {}. Uninstall it from Settings > Apps, then try again."
 msgstr ""
 
-#: src/AppController.cpp:746 src/UpdateController.cpp:970
+#: src/AppController.cpp:748 src/UpdateController.cpp:970
 msgid "The administrator prompt was cancelled. Nothing was changed."
 msgstr ""
 
-#: src/AppController.cpp:747
+#: src/AppController.cpp:749
 msgid "Cancelled"
 msgstr ""
 
-#: src/AppController.cpp:752
+#: src/AppController.cpp:754
 msgid "That didn't work"
 msgstr ""
 
-#: src/AppController.cpp:771
+#: src/AppController.cpp:773
 msgid "Putting the default files back…"
 msgstr ""
 
-#: src/AppController.cpp:782
+#: src/AppController.cpp:784
 msgid "Before reset to defaults"
 msgstr ""
 
-#: src/AppController.cpp:783
+#: src/AppController.cpp:785
 msgid "Your current files couldn't be saved in Backups, so nothing was reset: {}"
 msgstr ""
 
-#: src/AppController.cpp:807
+#: src/AppController.cpp:809
 msgid "Your previous files are saved in Backups."
 msgstr ""
 
-#: src/AppController.cpp:810
+#: src/AppController.cpp:812
 msgid "The reset didn't work"
 msgstr ""
 
@@ -4363,7 +4363,7 @@ msgstr ""
 msgid "(title from an expression)"
 msgstr ""
 
-#: src/MenuBuilderController.cpp:291 src/MenuBuilderController.cpp:539 src/MenuLanguage.cpp:127 src/OpenWithController.cpp:490 src/OpenWithController.cpp:1102 src/PendingChanges.cpp:193 src/PendingChanges.cpp:207 src/ShellOverrides.cpp:290 src/ShellOverrides.cpp:299 src/SnippetsController.cpp:934
+#: src/MenuBuilderController.cpp:291 src/MenuBuilderController.cpp:539 src/MenuLanguage.cpp:128 src/OpenWithController.cpp:490 src/OpenWithController.cpp:1102 src/PendingChanges.cpp:193 src/PendingChanges.cpp:207 src/ShellOverrides.cpp:290 src/ShellOverrides.cpp:299 src/SnippetsController.cpp:934
 msgid "Couldn't read {}: {}"
 msgstr ""
 

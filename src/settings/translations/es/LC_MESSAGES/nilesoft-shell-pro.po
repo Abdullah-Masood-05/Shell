@@ -256,7 +256,7 @@ msgstr "Copias de seguridad"
 msgid "Version {}"
 msgstr "Versión {}"
 
-#: ui/components/sidebar.slint:215 ui/pages/home.slint:175 src/AppController.cpp:588
+#: ui/components/sidebar.slint:215 ui/pages/home.slint:175 src/AppController.cpp:590
 msgid "Checking status…"
 msgstr "Comprobando el estado…"
 
@@ -562,7 +562,7 @@ msgstr "El tema, los colores, la fuente y los efectos de los menús de Shell. La
 msgid "Couldn't read your config"
 msgstr "No se pudo leer tu configuración"
 
-#: ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/rules.slint:162 src/AppController.cpp:602
+#: ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/appearance.slint:201 ui/pages/behavior.slint:48 ui/pages/rules.slint:162 src/AppController.cpp:604
 msgid "Try again"
 msgstr "Reintentar"
 
@@ -2548,7 +2548,7 @@ msgstr "Restablecer la configuración"
 msgid "Puts the default menu files back. Your current files are saved in Backups first, so you can undo it."
 msgstr "Restaura los archivos de menú predeterminados. Antes, tus archivos actuales se guardan en Copias de seguridad, para que puedas deshacerlo."
 
-#: ui/pages/preferences.slint:307 src/AppController.cpp:807
+#: ui/pages/preferences.slint:307 src/AppController.cpp:809
 msgid "The default files are back"
 msgstr "Se restauraron los archivos predeterminados"
 
@@ -2827,7 +2827,7 @@ msgstr "shell.exe terminó con el código {}."
 msgid "Registered for you"
 msgstr "Registrado para ti"
 
-#: src/AppController.cpp:131 src/AppController.cpp:701
+#: src/AppController.cpp:131 src/AppController.cpp:703
 msgid "Registered for all users"
 msgstr "Registrado para todos los usuarios"
 
@@ -2982,131 +2982,131 @@ msgctxt "Language"
 msgid "Auto"
 msgstr "Automático"
 
-#: src/AppController.cpp:576 src/SnippetsController.cpp:228
+#: src/AppController.cpp:578 src/SnippetsController.cpp:228
 msgid "shell.exe was not found"
 msgstr "No se encontró shell.exe"
 
-#: src/AppController.cpp:577
+#: src/AppController.cpp:579
 msgid "Install Nilesoft Shell, or put NilesoftShellPro.exe next to shell.exe."
 msgstr "Instala Nilesoft Shell o coloca NilesoftShellPro.exe junto a shell.exe."
 
-#: src/AppController.cpp:581
+#: src/AppController.cpp:583
 msgid "Nilesoft Shell was not found"
 msgstr "No se encontró Nilesoft Shell"
 
-#: src/AppController.cpp:582
+#: src/AppController.cpp:584
 msgid "NilesoftShellPro.exe looks for shell.exe next to itself and next to the registered shell.dll."
 msgstr "NilesoftShellPro.exe busca shell.exe junto a sí mismo y junto al shell.dll registrado."
 
-#: src/AppController.cpp:583 src/EditorController.cpp:356
+#: src/AppController.cpp:585 src/EditorController.cpp:356
 msgid "Not found"
 msgstr "No encontrado"
 
-#: src/AppController.cpp:602 src/AppController.cpp:605
+#: src/AppController.cpp:604 src/AppController.cpp:607
 msgid "Couldn't read the Shell status"
 msgstr "No se pudo leer el estado de Shell"
 
-#: src/AppController.cpp:687 src/AppController.cpp:729
+#: src/AppController.cpp:689 src/AppController.cpp:731
 msgid "Restarting Explorer…"
 msgstr "Reiniciando el Explorador…"
 
-#: src/AppController.cpp:687
+#: src/AppController.cpp:689
 msgid "Explorer restarted"
 msgstr "Explorador reiniciado"
 
-#: src/AppController.cpp:689
+#: src/AppController.cpp:691
 msgid "Registering for you…"
 msgstr "Registrando para ti…"
 
-#: src/AppController.cpp:689
+#: src/AppController.cpp:691
 msgid "Shell is enabled for you"
 msgstr "Shell está habilitado para ti"
 
-#: src/AppController.cpp:690
+#: src/AppController.cpp:692
 msgid "Restart Explorer to load it everywhere."
 msgstr "Reinicia el Explorador para cargarlo en todas partes."
 
-#: src/AppController.cpp:694
+#: src/AppController.cpp:696
 msgid "Unregistering…"
 msgstr "Anulando el registro…"
 
-#: src/AppController.cpp:694
+#: src/AppController.cpp:696
 msgid "Shell is disabled for you"
 msgstr "Shell está deshabilitado para ti"
 
-#: src/AppController.cpp:695 src/AppController.cpp:706
+#: src/AppController.cpp:697 src/AppController.cpp:708
 msgid "Restart Explorer to unload it."
 msgstr "Reinicia el Explorador para descargarlo."
 
-#: src/AppController.cpp:697
+#: src/AppController.cpp:699
 msgid "Creating your config…"
 msgstr "Creando tu configuración…"
 
-#: src/AppController.cpp:697
+#: src/AppController.cpp:699
 msgid "Personal config created"
 msgstr "Configuración personal creada"
 
-#: src/AppController.cpp:698
+#: src/AppController.cpp:700
 msgid "Shell now reads it from %APPDATA%\\Nilesoft\\Shell."
 msgstr "Shell ahora la lee desde %APPDATA%\\Nilesoft\\Shell."
 
-#: src/AppController.cpp:700 src/AppController.cpp:705 src/AppController.cpp:710 src/UpdateController.cpp:943
+#: src/AppController.cpp:702 src/AppController.cpp:707 src/AppController.cpp:712 src/UpdateController.cpp:943
 msgid "Waiting for administrator approval…"
 msgstr "Esperando la aprobación del administrador…"
 
-#: src/AppController.cpp:701
+#: src/AppController.cpp:703
 msgid "Restart Explorer to load it."
 msgstr "Reinicia el Explorador para cargarlo."
 
-#: src/AppController.cpp:706
+#: src/AppController.cpp:708
 msgid "Unregistered for all users"
 msgstr "Registro anulado para todos los usuarios"
 
-#: src/AppController.cpp:711
+#: src/AppController.cpp:713
 msgid "Only this copy is registered now"
 msgstr "Ahora solo esta copia está registrada"
 
-#: src/AppController.cpp:711
+#: src/AppController.cpp:713
 msgid "Explorer was restarted."
 msgstr "Se reinició el Explorador."
 
-#: src/AppController.cpp:732
+#: src/AppController.cpp:734
 msgid "Registered, but Explorer didn't restart: {}"
 msgstr "Registrado, pero el Explorador no se reinició: {}"
 
-#: src/AppController.cpp:739
+#: src/AppController.cpp:741
 msgid "Another copy is still registered: {}. Uninstall it from Settings > Apps, then try again."
 msgstr "Otra copia sigue registrada: {}. Desinstálala en Configuración > Aplicaciones y vuelve a intentarlo."
 
-#: src/AppController.cpp:746 src/UpdateController.cpp:970
+#: src/AppController.cpp:748 src/UpdateController.cpp:970
 msgid "The administrator prompt was cancelled. Nothing was changed."
 msgstr "Se canceló la solicitud de administrador. No se cambió nada."
 
-#: src/AppController.cpp:747
+#: src/AppController.cpp:749
 msgid "Cancelled"
 msgstr "Cancelado"
 
-#: src/AppController.cpp:752
+#: src/AppController.cpp:754
 msgid "That didn't work"
 msgstr "Eso no funcionó"
 
-#: src/AppController.cpp:771
+#: src/AppController.cpp:773
 msgid "Putting the default files back…"
 msgstr "Restaurando los archivos predeterminados…"
 
-#: src/AppController.cpp:782
+#: src/AppController.cpp:784
 msgid "Before reset to defaults"
 msgstr "Antes de restablecer los valores predeterminados"
 
-#: src/AppController.cpp:783
+#: src/AppController.cpp:785
 msgid "Your current files couldn't be saved in Backups, so nothing was reset: {}"
 msgstr "No se pudieron guardar tus archivos actuales en Copias de seguridad, así que no se restableció nada: {}"
 
-#: src/AppController.cpp:807
+#: src/AppController.cpp:809
 msgid "Your previous files are saved in Backups."
 msgstr "Tus archivos anteriores están guardados en Copias de seguridad."
 
-#: src/AppController.cpp:810
+#: src/AppController.cpp:812
 msgid "The reset didn't work"
 msgstr "No se pudo restablecer"
 
@@ -4413,7 +4413,7 @@ msgstr "(sin título)"
 msgid "(title from an expression)"
 msgstr "(título de una expresión)"
 
-#: src/MenuBuilderController.cpp:291 src/MenuBuilderController.cpp:539 src/MenuLanguage.cpp:127 src/OpenWithController.cpp:490 src/OpenWithController.cpp:1102 src/PendingChanges.cpp:193 src/PendingChanges.cpp:207 src/ShellOverrides.cpp:290 src/ShellOverrides.cpp:299 src/SnippetsController.cpp:934
+#: src/MenuBuilderController.cpp:291 src/MenuBuilderController.cpp:539 src/MenuLanguage.cpp:128 src/OpenWithController.cpp:490 src/OpenWithController.cpp:1102 src/PendingChanges.cpp:193 src/PendingChanges.cpp:207 src/ShellOverrides.cpp:290 src/ShellOverrides.cpp:299 src/SnippetsController.cpp:934
 msgid "Couldn't read {}: {}"
 msgstr "No se pudo leer {}: {}"
 
@@ -6231,47 +6231,47 @@ msgstr "Establecer como fondo de escritorio"
 msgid "Restore previous versions"
 msgstr "Restaurar versiones anteriores"
 
-#~ msgid "When the app starts, at most once a day."
-#~ msgstr "Al iniciar la aplicación, como máximo una vez al día."
-
-#~ msgid "Shown for a {} file."
-#~ msgstr "Se muestra para un archivo {}."
-
-#~ msgid "SHA256SUMS.txt is not served from this project's releases."
-#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
+#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
+#~ msgstr "Tus cambios se conservan. Compara un archivo con la nueva versión o usa la nueva versión en su lugar. Tu copia se guarda primero en Copias de seguridad."
 
 #~ msgid "Couldn't download SHA256SUMS.txt: {}"
 #~ msgstr "No se pudo descargar SHA256SUMS.txt: {}"
 
-#~ msgid "Program (.exe)"
-#~ msgstr "Programa (.exe)"
-
 #~ msgid "(set when the menu opens)"
 #~ msgstr "(se define al abrir el menú)"
-
-#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
-#~ msgstr "Auto sigue el idioma de visualización de Windows, que ahora es {}. Un cambio se aplica de inmediato."
-
-#~ msgid "Your changes are kept. Compare a file with the new version, or use the new version instead. Your copy is saved in Backups first."
-#~ msgstr "Tus cambios se conservan. Compara un archivo con la nueva versión o usa la nueva versión en su lugar. Tu copia se guarda primero en Copias de seguridad."
 
 #~ msgid "The Windows items you hid, renamed or moved on the Menu map page."
 #~ msgstr "Los elementos de Windows que ocultaste, renombraste o moviste en la página Mapa de menús."
 
-#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
-#~ msgstr "Los elementos del snippet aparecen marcados en azul; los atenuados ya están en el menú."
+#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
+#~ msgstr "{} vino con Shell. Una vez que lo cambies aquí, las actualizaciones conservan tu copia y ofrecen compararla con la nueva."
 
 #~ msgid "Updates download and are verified in the background; you pick when to restart. MSI installs still need one administrator prompt."
 #~ msgstr "Las actualizaciones se descargan y verifican en segundo plano; tú eliges cuándo reiniciar. Las instalaciones MSI aún necesitan una solicitud de administrador."
 
-#~ msgid "To move one of your items, use Edit code or the Menu Builder."
-#~ msgstr "Para mover uno de tus elementos, usa Editar código o el Creador de menús."
+#~ msgid "Auto follows the Windows display language, which is {} now. A change applies right away."
+#~ msgstr "Auto sigue el idioma de visualización de Windows, que ahora es {}. Un cambio se aplica de inmediato."
 
-#~ msgid "{} came with Shell. Once it is changed here, updates keep your copy and offer to compare it with the new one."
-#~ msgstr "{} vino con Shell. Una vez que lo cambies aquí, las actualizaciones conservan tu copia y ofrecen compararla con la nueva."
+#~ msgid "Program (.exe)"
+#~ msgstr "Programa (.exe)"
+
+#~ msgid "No preview ({}). This is the snippet's code."
+#~ msgstr "Sin vista previa ({}). Este es el código del snippet."
+
+#~ msgid "When the app starts, at most once a day."
+#~ msgstr "Al iniciar la aplicación, como máximo una vez al día."
 
 #~ msgid "This snippet adds no items of its own: it changes or hides other items, or works elsewhere. This is its code."
 #~ msgstr "Este snippet no agrega elementos propios: cambia u oculta otros elementos, o funciona en otro lugar. Este es su código."
 
-#~ msgid "No preview ({}). This is the snippet's code."
-#~ msgstr "Sin vista previa ({}). Este es el código del snippet."
+#~ msgid "To move one of your items, use Edit code or the Menu Builder."
+#~ msgstr "Para mover uno de tus elementos, usa Editar código o el Creador de menús."
+
+#~ msgid "SHA256SUMS.txt is not served from this project's releases."
+#~ msgstr "SHA256SUMS.txt no se sirve desde las versiones de este proyecto."
+
+#~ msgid "Shown for a {} file."
+#~ msgstr "Se muestra para un archivo {}."
+
+#~ msgid "The snippet's items are marked in blue; the greyed ones are already in the menu."
+#~ msgstr "Los elementos del snippet aparecen marcados en azul; los atenuados ya están en el menú."
