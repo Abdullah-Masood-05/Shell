@@ -145,7 +145,7 @@ add_executable(settings WIN32
     src/Worker.cpp
     "${CMAKE_CURRENT_BINARY_DIR}/settings.rc"
 )
-slint_target_sources(settings ui/app.slint)
+slint_target_sources(settings ui/app.slint COMPILATION_UNITS 8)
 # @tr() strings get no default context (the component name), so a string that several
 # components and the C++ side share is translated once.
 # Slint bundles po2inc's copy of translations/ (cmake/Translations.cmake), which adds the
