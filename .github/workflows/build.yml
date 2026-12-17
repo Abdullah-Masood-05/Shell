@@ -106,7 +106,7 @@ jobs:
 
       - name: Build NilesoftShellPro.exe and settings_tests
         working-directory: src/settings
-        run: cmake --build --preset x64-release
+        run: cmake --build --preset x64-release --parallel
 
       - name: Run settings_tests
         run: |
@@ -117,7 +117,7 @@ jobs:
         run: |
           cmake -S src/settings/nss -B src/settings/out/nss -A x64 -DCMAKE_MSVC_RUNTIME_LIBRARY=MultiThreaded
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
-          cmake --build src/settings/out/nss --config Release
+          cmake --build src/settings/out/nss --config Release --parallel
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
           & src/settings/out/nss/Release/nsscore_tests.exe
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
