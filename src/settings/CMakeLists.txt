@@ -69,6 +69,12 @@ else()
     find_package(Slint 1.18 REQUIRED)
 endif()
 
+# The Visual Studio generator compiles one .cpp at a time unless cl gets /MP. C++ only (not the .rc),
+# and after Slint is set up, so the targets defined below (settings, nsscore, settings_tests) have it.
+if(MSVC)
+    add_compile_options("$<$<COMPILE_LANGUAGE:CXX>:/MP>")
+endif()
+
 set(SETTINGS_BIN_DIR "${CMAKE_CURRENT_SOURCE_DIR}/../bin")
 
 configure_file(res/settings.rc.in "${CMAKE_CURRENT_BINARY_DIR}/settings.rc" @ONLY)
