@@ -196,11 +196,25 @@ std::string matchProps(const Node &n);
 std::string hideRule(const Node &n);                                   // remove(...)
 std::string renameRule(const Node &n, std::string_view title);         // modify(... title="...")
 std::string moveRule(const Node &n, std::string_view menuPath);        // modify(... menu="...")
-// modify(... pos=<value>): `value` as posValue() or quoteString("top") gives it.
-std::string posRule(const Node &n, std::string_view value);
-// True for a map-file line that is only modify(<props> pos=<value>): one the app wrote for the
-// item with these matchProps, not a hand-written rule that sets more.
+// modify(... pos=<value>): `value` as posValue() or quoteString("top") gives it. With `type`
+// (contextType()) the rule reaches only that menu: modify(<props> type="<type>" pos=<value>), so
+// an item placed in one menu isn't placed in another. Without one it reaches every menu, as
+// the rules older versions wrote do.
+std::string posRule(const Node &n, std::string_view value, std::string_view type = {});
+// The type= of a menu on the Menu map ("file", "folder", "back", "desktop", "drive", "thispc",
+// "taskbar") as a rule names it: file, dir, back.dir, desktop, drive, computer, taskbar. "" for
+// any other name.
+std::string contextType(std::string_view context);
+// True for a map-file line that is only modify(<props> pos=<value>), or with type="<type>" before
+// the pos=: one the app wrote for the item with these matchProps, not a hand-written rule that
+// sets more.
 bool isOwnPosLine(const std::string &props, std::string_view line);
+// The same, and the type= the line has: "" for a line without one (it reaches every menu);
+// nullopt when it isn't one the app wrote.
+std::optional<std::string> ownPosLineType(const std::string &props, std::string_view line);
+// True when placing the item in the menu with this `type` replaces `line`: one the app wrote
+// for that menu alone. A line for another menu, or for every menu, stays.
+bool replacesPosLine(const std::string &props, std::string_view line, std::string_view type);
 // The value a rule made by renameRule or moveRule gives: prop "title" or "menu" of
 // `rule` when it is modify(<matchProps(n)> <prop>="..."), else nullopt.
 std::optional<std::string> ruleProp(const Node &n, std::string_view rule, std::string_view prop);

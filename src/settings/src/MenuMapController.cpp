@@ -722,20 +722,31 @@ bool MenuMapController::canPlaceWindows(const Entry &e) const
 
 void MenuMapController::setWindowsPos(const Node &n, const std::string &value, const std::string &label)
 {
+    // The rule reaches this menu alone (type=): the same item placed in another menu keeps its own
+    // place there (#37). A menu without a type (none today) keeps the rule for every menu.
+    const auto type = menumap::contextType(kContexts[context_]);
     const auto props = menumap::matchProps(n);
+    // Putting it back in Windows' order (no value) also takes out a rule older versions wrote for
+    // every menu, which reaches this one.
+    const auto goes = [&](std::string_view line) {
+        return menumap::replacesPosLine(props, line, type) ||
+               (value.empty() && menumap::ownPosLineType(props, line) == std::optional<std::string>(""));
+    };
     std::vector<std::string> drop;
     for (const auto &[text, change] : save_.pending().rules())
-        if (change.add && text.rfind("modify(" + props + " pos=", 0) == 0)
+        if (change.add && goes(text))
             drop.push_back(text);
     for (const auto &text : drop)
         stageRule(text, false, label);
-    // Only the rules this app wrote come out. A hand-written rule that also gives it a pos= stays,
-    // and the new rule goes at the end of the map file, so it is the last one and wins.
+    // Only this menu's rules this app wrote come out. A hand-written rule that also gives it a pos=
+    // stays, and so does the rule of another menu (or one older versions wrote for every menu: this
+    // menu's new rule comes after it and wins here). The new rule goes at the end of the map file,
+    // so it is the last one and wins.
     for (const auto &line : mapLinesOf(n.rules, "pos"))
-        if (menumap::isOwnPosLine(props, line))
+        if (goes(line))
             stageRule(line, false, label);
     if (!value.empty())
-        if (auto rule = menumap::posRule(n, value); !rule.empty())
+        if (auto rule = menumap::posRule(n, value, type); !rule.empty())
             stageRule(rule, true, label);
 }
 

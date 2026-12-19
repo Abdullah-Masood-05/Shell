@@ -707,6 +707,51 @@ TEST_CASE("menu move: menu='/' keeps a Windows item in the main menu (real shell
     }
 }
 
+TEST_CASE("menu move: a place given with type= only reaches that menu (real shell.exe, #37)")
+{
+    if (!haveShell()) {
+        MESSAGE("shell.exe/shell.dll not in src/bin; skipped");
+        return;
+    }
+    Scratch s;
+    s.write("sample.txt", "x");
+    fs::create_directories(s.path / "folder");
+    // What the Menu map writes for one item placed in the File menu and again in the Folder menu.
+    s.write("imports/settings-app-map.nss",
+            "modify(where=this.id==id.copy type=\"file\" pos=\"top\")\r\n"
+            "modify(where=this.id==id.copy type=\"dir\" pos=\"bottom\")\r\n");
+    s.write("shell.nss", "settings { priority=1 }\r\n"
+                         "import 'imports/settings-app-map.nss'\r\n");
+    auto ruleOf = [&](const std::wstring &context, const fs::path &sample) -> std::vector<int> {
+        auto tree = runTree(s.path / "shell.nss", context, sample);
+        REQUIRE(tree);
+        REQUIRE(tree->ok);
+        const Node *copy = nullptr;
+        std::function<void(const std::vector<Node> &)> walk = [&](const std::vector<Node> &list) {
+            for (const auto &n : list) {
+                if (n.id == "copy")
+                    copy = &n;
+                walk(n.children);
+            }
+        };
+        walk(tree->system);
+        if (!copy) {
+            MESSAGE("Copy isn't in this menu here; skipped");
+            return { -1 };
+        }
+        std::vector<int> lines;
+        for (int i : copy->rules)
+            lines.push_back(tree->rules[size_t(i)].line);
+        return lines;
+    };
+    const auto inFile = ruleOf(L"file", s.path / "sample.txt");
+    const auto inFolder = ruleOf(L"folder", s.path / "folder");
+    if (inFile != std::vector<int>{ -1 })
+        CHECK(inFile == std::vector<int>{ 1 });
+    if (inFolder != std::vector<int>{ -1 })
+        CHECK(inFolder == std::vector<int>{ 2 });
+}
+
 TEST_CASE("menu map: the This PC context lists the items for type=computer (real shell.exe)")
 {
     if (!haveShell()) {

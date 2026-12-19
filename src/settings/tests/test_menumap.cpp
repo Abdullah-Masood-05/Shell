@@ -840,6 +840,62 @@ TEST_CASE("menu map: only the app's own pos= line counts as its place for a Wind
     CHECK_FALSE(isOwnPosLine("", head + "top)"));
 }
 
+// Issue #37: the same item placed in the File menu and in the Folder menu. One rule for the item
+// for every menu meant the second placement replaced the first, and each one named an item
+// ("What's locking this file?") that the other menu doesn't have.
+TEST_CASE("menu map: a Windows item is placed per menu, so one menu's place doesn't change another's")
+{
+    CHECK(contextType("file") == "file");
+    CHECK(contextType("folder") == "dir");
+    CHECK(contextType("back") == "back.dir");
+    CHECK(contextType("desktop") == "desktop");
+    CHECK(contextType("drive") == "drive");
+    CHECK(contextType("thispc") == "computer");
+    CHECK(contextType("taskbar") == "taskbar");
+    CHECK(contextType("nonsense").empty());
+
+    Node link;
+    link.origin = Origin::System;
+    link.kind = "item";
+    link.id = "pick_link_source";
+    link.name = "Pick Link Source";
+    const auto props = matchProps(link);
+    const std::string fileValue = posValue({ "What's locking this file?", "" }, false);
+    const std::string folderValue = posValue({ "What's locking this folder?", "" }, false);
+    const auto inFile = posRule(link, fileValue, "file");
+    const auto inFolder = posRule(link, folderValue, "dir");
+
+    // Each rule only reaches its own menu (type=), and they are two different rules.
+    CHECK(inFile == "modify(where=this.id==id.pick_link_source type=\"file\" pos=" + fileValue + ")");
+    CHECK(inFolder == "modify(where=this.id==id.pick_link_source type=\"dir\" pos=" + folderValue + ")");
+    CHECK(inFile != inFolder);
+    // No type: the rule as older versions wrote it, for every menu.
+    CHECK(posRule(link, "\"top\"") == "modify(where=this.id==id.pick_link_source pos=\"top\")");
+
+    // The app's own rules, each with the menu it is for ("" for an older one with none).
+    CHECK(ownPosLineType(props, inFile) == std::optional<std::string>("file"));
+    CHECK(ownPosLineType(props, inFolder) == std::optional<std::string>("dir"));
+    CHECK(ownPosLineType(props, posRule(link, "\"top\"")) == std::optional<std::string>(""));
+    CHECK(isOwnPosLine(props, inFile));
+    // Not ours: it sets more, or names another item.
+    CHECK_FALSE(ownPosLineType(props, "modify(" + props + " type=\"file\" pos=top title=\"X\")"));
+    CHECK_FALSE(ownPosLineType(props, "modify(" + props + " type=\"file\" title=\"X\" pos=top)"));
+    CHECK_FALSE(ownPosLineType(props, "modify(" + props + " type=file pos=top)"));
+    CHECK_FALSE(ownPosLineType(props, "modify(" + props + " type=\"file pos=top)"));
+    CHECK_FALSE(ownPosLineType("", inFile));
+
+    // Placing the item again in the Folder menu takes out only that menu's own rule: the File
+    // menu's stays, and so does a rule an older version wrote for every menu.
+    const std::vector<std::string> lines{ inFile, inFolder, posRule(link, "\"bottom\"") };
+    std::vector<std::string> dropped;
+    for (const auto &line : lines)
+        if (replacesPosLine(props, line, "dir"))
+            dropped.push_back(line);
+    CHECK(dropped == std::vector<std::string>{ inFolder });
+    CHECK_FALSE(replacesPosLine(props, inFile, "dir"));
+    CHECK(replacesPosLine(props, inFile, "file"));
+}
+
 // The "Place in this menu" drop-down showed "Before What's locking this..." with the ellipsis as
 // three other letters: the source held the character's UTF-8 bytes encoded a second time.
 TEST_CASE("menu map: a long drop-down label keeps both ends around a real ellipsis")

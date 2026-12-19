@@ -678,21 +678,68 @@ std::optional<std::string> ruleProp(const Node &n, std::string_view rule, std::s
     return lit.string;
 }
 
-std::string posRule(const Node &n, std::string_view value)
+static bool isOwnPosTail(const std::string &prefix, std::string_view line);
+
+std::string posRule(const Node &n, std::string_view value, std::string_view type)
 {
     auto m = matchProps(n);
     auto v = nss::trim(value);
     if (m.empty() || v.empty() || v.find_first_of("\r\n") != std::string_view::npos)
         return {};
+    if (!type.empty())
+        m += " type=" + nss::quoteString(type);
     return "modify(" + m + " pos=" + std::string(v) + ")";
 }
 
-// True for a line the app wrote to place this item: modify(<props> pos=<value>) and nothing
-// else in the rule. A hand-written rule that also sets menu=, title= and so on is not ours.
+std::string contextType(std::string_view context)
+{
+    static constexpr std::pair<std::string_view, std::string_view> types[] = {
+        { "file", "file" },       { "folder", "dir" },     { "back", "back.dir" }, { "desktop", "desktop" },
+        { "drive", "drive" },     { "thispc", "computer" }, { "taskbar", "taskbar" },
+    };
+    for (const auto &[name, type] : types)
+        if (context == name)
+            return std::string(type);
+    return {};
+}
+
+std::optional<std::string> ownPosLineType(const std::string &props, std::string_view line)
+{
+    if (props.empty())
+        return std::nullopt;
+    // modify(<props> pos=...) or modify(<props> type="<type>" pos=...)
+    std::string type;
+    std::string prefix = "modify(" + props + " pos=";
+    const std::string typed = "modify(" + props + " type=\"";
+    if (line.substr(0, typed.size()) == typed) {
+        const auto close = line.find('"', typed.size());
+        if (close == std::string_view::npos)
+            return std::nullopt;
+        type = std::string(line.substr(typed.size(), close - typed.size()));
+        if (type.empty() || type.find_first_of("\\'\r\n") != std::string::npos)
+            return std::nullopt;
+        prefix = std::string(line.substr(0, close + 1)) + " pos=";
+    }
+    return isOwnPosTail(prefix, line) ? std::optional<std::string>(type) : std::nullopt;
+}
+
 bool isOwnPosLine(const std::string &props, std::string_view line)
 {
-    const std::string prefix = "modify(" + props + " pos=";
-    if (props.empty() || line.size() <= prefix.size() + 1 || line.substr(0, prefix.size()) != prefix || line.back() != ')')
+    return ownPosLineType(props, line).has_value();
+}
+
+bool replacesPosLine(const std::string &props, std::string_view line, std::string_view type)
+{
+    const auto own = ownPosLineType(props, line);
+    return own && *own == type;
+}
+
+// True for a line the app wrote to place this item: `prefix` (modify(<props> pos=) and the
+// value, and nothing else in the rule. A hand-written rule that also sets menu=, title= and so
+// on is not ours.
+static bool isOwnPosTail(const std::string &prefix, std::string_view line)
+{
+    if (line.size() <= prefix.size() + 1 || line.substr(0, prefix.size()) != prefix || line.back() != ')')
         return false;
     const auto tail = line.substr(prefix.size(), line.size() - prefix.size() - 1);
     int depth = 0;
