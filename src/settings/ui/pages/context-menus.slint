@@ -384,6 +384,7 @@ component TaskbarItem inherits Rectangle {
 component FormRow inherits HorizontalLayout {
     in property <string> label;
     in property <string> hint;
+    in property <string> warning;
     spacing: Tokens.s3;
     VerticalLayout {
         width: 112px;
@@ -404,6 +405,13 @@ component FormRow inherits HorizontalLayout {
             text: root.hint;
             font-size: Tokens.caption;
             color: Tokens.text-3;
+            wrap: word-wrap;
+            min-height: self.preferred-height;
+        }
+        if root.warning != "": Text {
+            text: root.warning;
+            font-size: Tokens.caption;
+            color: Tokens.warning;
             wrap: word-wrap;
             min-height: self.preferred-height;
         }
@@ -464,6 +472,8 @@ component TaskbarEditor inherits Rectangle {
         }
         if MenusState.taskbar-form.kind == "app": FormRow {
             label: @tr("Arguments");
+            hint: @tr("To type a plain @, write @@ (for example name@@mail.com).");
+            warning: MenusState.taskbar-form.args-email ? @tr("This looks like an email address. Write @@ for a plain @, or Shell reads it as a command.") : "";
             TaskbarField {
                 field: "args";
                 value: MenusState.taskbar-form.args;

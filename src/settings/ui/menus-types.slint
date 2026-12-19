@@ -35,6 +35,7 @@ export struct TaskbarForm {
     title: string,
     program: string,
     args: string,
+    args-email: bool,          // the arguments look like an email address (a lone @)
     admin: bool,
     builtin: bool,             // one of the four apps Shell ships
 }
@@ -149,6 +150,7 @@ export struct BuilderNode {
     mode: int,                 // 0 default, 1 single, 2 multiple, 3 multi_unique, 4 multi_single, 5 none
     cmd: string,
     args: string,
+    args-email: bool,          // the arguments look like an email address (a lone @)
     admin: bool,
     window: int,               // 0 normal, 1 hidden, 2 minimized, 3 maximized
     keys: string,

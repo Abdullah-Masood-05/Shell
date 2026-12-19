@@ -45,6 +45,10 @@ struct MenuWriter
     // Quoting used by generate().
     static std::string plainString(std::string_view value);       // "..." with escapes
     static std::string interpolatedString(std::string_view value); // '...', `...`, else "..."
+
+    // True when `text` has a lone @ right after an address-like character and before a letter or digit
+    // (name@mail.com): Shell reads that @ as the start of an expression; a plain @ is written @@.
+    static bool looksLikeEmail(std::string_view text);
 };
 
 // A plain message when `doc` (an app-owned file the user edited by hand)

@@ -377,6 +377,7 @@ void MenuBuilderController::pushNode()
         bn.mode = indexOf(kModes, n->mode);
         bn.cmd = ss(n->cmd);
         bn.args = ss(n->args);
+        bn.args_email = menus::MenuWriter::looksLikeEmail(n->args);
         bn.admin = n->admin;
         bn.window = indexOf(kWindows, n->window);
         bn.keys = ss(n->keys);

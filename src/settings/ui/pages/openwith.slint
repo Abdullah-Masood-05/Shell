@@ -71,6 +71,7 @@ component AppIcon inherits Rectangle {
 component FormRow inherits HorizontalLayout {
     in property <string> label;
     in property <string> hint;
+    in property <string> warning;
     in property <bool> hint-warning;
     spacing: Tokens.s3;
     VerticalLayout {
@@ -92,6 +93,13 @@ component FormRow inherits HorizontalLayout {
             text: root.hint;
             font-size: Tokens.caption;
             color: root.hint-warning ? Tokens.warning : Tokens.text-3;
+            wrap: word-wrap;
+            min-height: self.preferred-height;
+        }
+        if root.warning != "": Text {
+            text: root.warning;
+            font-size: Tokens.caption;
+            color: Tokens.warning;
             wrap: word-wrap;
             min-height: self.preferred-height;
         }
@@ -277,7 +285,8 @@ component AppEditor inherits Rectangle {
         }
         FormRow {
             label: @tr("Arguments");
-            hint: @tr("{{path}} the selected item, quoted · {{paths}} every selected item · {{dir}} its folder · {{name}} its name");
+            hint: @tr("{{path}} the selected item, quoted · {{paths}} every selected item · {{dir}} its folder · {{name}} its name") + " " + @tr("To type a plain @, write @@ (for example name@@mail.com).");
+            warning: OpenWithState.form.args-email ? @tr("This looks like an email address. Write @@ for a plain @, or Shell reads it as a command.") : "";
             TextField {
                 field: "args";
                 value: OpenWithState.form.args;

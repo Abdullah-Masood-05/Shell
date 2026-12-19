@@ -148,6 +148,23 @@ TEST_CASE("menu writer: golden output")
     CHECK(menus::MenuWriter::interpolatedString("it's `x`") == "\"it's `x`\"");
 }
 
+TEST_CASE("menu writer: arguments that look like an email address")
+{
+    using menus::MenuWriter;
+    CHECK(MenuWriter::looksLikeEmail("test.test@test.com"));
+    CHECK(MenuWriter::looksLikeEmail("--to name@mail.com"));
+    CHECK(MenuWriter::looksLikeEmail("a_b%c+d-e@x9"));
+    // A doubled @ is the escape for a plain one; a leading @ or one before a space or ( is an expression.
+    CHECK_FALSE(MenuWriter::looksLikeEmail("name@@mail.com"));
+    CHECK_FALSE(MenuWriter::looksLikeEmail("@sel.path"));
+    CHECK_FALSE(MenuWriter::looksLikeEmail("\"@sel.path\" --x=@sel.name"));
+    CHECK_FALSE(MenuWriter::looksLikeEmail("a @(sel.path)"));
+    CHECK_FALSE(MenuWriter::looksLikeEmail("a@ b"));
+    CHECK_FALSE(MenuWriter::looksLikeEmail("a@"));
+    CHECK_FALSE(MenuWriter::looksLikeEmail("@"));
+    CHECK_FALSE(MenuWriter::looksLikeEmail(""));
+}
+
 TEST_CASE("menu model: round trip parse -> tree -> generate")
 {
     auto tree = sampleTree();

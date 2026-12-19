@@ -21,6 +21,19 @@ std::string MenuWriter::interpolatedString(std::string_view value)
     return nss::quoteString(value);
 }
 
+bool MenuWriter::looksLikeEmail(std::string_view text)
+{
+    auto alnum = [](char c) { return (c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z') || (c >= '0' && c <= '9'); };
+    for (size_t i = 1; i + 1 < text.size(); ++i) {
+        if (text[i] != '@' || !alnum(text[i + 1]))
+            continue;
+        char before = text[i - 1];
+        if (alnum(before) || before == '.' || before == '_' || before == '%' || before == '+' || before == '-')
+            return true;
+    }
+    return false;
+}
+
 std::string MenuWriter::props(const Node &n)
 {
     std::string out;

@@ -20,6 +20,7 @@ export struct OpenWithForm {
     name: string,
     exe: string,
     args: string,
+    args-email: bool,          // the arguments look like an email address (a lone @)
     icon: string,
     scope: int,                // 0 everything the menu shows on, 1 files, 2 folders, 3 extensions
     extensions: string,

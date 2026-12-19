@@ -136,6 +136,7 @@ component TreeRow inherits Rectangle {
 component FormRow inherits HorizontalLayout {
     in property <string> label;
     in property <string> hint;
+    in property <string> warning;
     spacing: Tokens.s3;
     VerticalLayout {
         width: 120px;
@@ -156,6 +157,13 @@ component FormRow inherits HorizontalLayout {
             text: root.hint;
             font-size: Tokens.caption;
             color: Tokens.text-3;
+            wrap: word-wrap;
+            min-height: self.preferred-height;
+        }
+        if root.warning != "": Text {
+            text: root.warning;
+            font-size: Tokens.caption;
+            color: Tokens.warning;
             wrap: word-wrap;
             min-height: self.preferred-height;
         }
@@ -749,7 +757,8 @@ export component MenuBuilderPage inherits Rectangle {
                         }
                         if BuilderState.node.kind == "item": FormRow {
                             label: @tr("Arguments");
-                            hint: @tr("@sel.path is the selected path; quote it: \"@sel.path\"");
+                            hint: @tr("@sel.path is the selected path; quote it: \"@sel.path\"") + " " + @tr("To type a plain @, write @@ (for example name@@mail.com).");
+                            warning: BuilderState.node.args-email ? @tr("This looks like an email address. Write @@ for a plain @, or Shell reads it as a command.") : "";
                             TextField {
                                 field: "args";
                                 value: BuilderState.node.args;

@@ -2,6 +2,7 @@
 
 #include "EditorSession.h"
 #include "MenuModel.h"
+#include "MenuWriter.h"
 #include "ProgramIcon.h"
 #include "ShellCli.h"
 #include "Tr.h"
@@ -804,6 +805,7 @@ void ContextMenusController::pushTaskbar()
         form.title = ss(taskbarapps::displayTitle(e, loc));
         form.program = ss(e.program);
         form.args = ss(e.args);
+        form.args_email = menus::MenuWriter::looksLikeEmail(e.args);
         form.admin = e.admin;
         form.builtin = !taskbarapps::builtinOf(e).empty() && !e.titleExpr.empty();
     }

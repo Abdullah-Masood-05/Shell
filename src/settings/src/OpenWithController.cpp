@@ -697,6 +697,7 @@ void OpenWithController::pushForm()
         f.name = ss(a.name);
         f.exe = ss(a.exe);
         f.args = ss(a.args);
+        f.args_email = menus::MenuWriter::looksLikeEmail(a.args);
         f.icon = ss(a.icon);
         f.scope = int(a.scope);
         f.extensions = ss(a.extensions);
