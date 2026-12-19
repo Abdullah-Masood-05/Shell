@@ -412,6 +412,11 @@ struct ListEntry
     bool dropped = false;                // a separator the real menu collapses: not listed
 };
 
+// A label for a drop-down that fits: too long (over `maxChars` characters), it loses its middle
+// for an ellipsis (U+2026, UTF-8), so the start and the end of the title both stay
+// ("Before Virus ...tection settings"). Cut between characters.
+std::string elideMiddle(const std::string &s, size_t maxChars = 28);
+
 // The key of one of Shell's items: its declaration, the same wherever menu= and pos= put it.
 std::string shellKey(const std::filesystem::path &file, int line, int column);
 

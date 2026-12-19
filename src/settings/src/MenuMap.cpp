@@ -498,6 +498,19 @@ std::string stripAccelerators(std::string_view title)
     return out;
 }
 
+std::string elideMiddle(const std::string &s, size_t maxChars)
+{
+    std::vector<size_t> starts; // byte offset of each character
+    for (size_t i = 0; i < s.size(); ++i)
+        if ((static_cast<unsigned char>(s[i]) & 0xC0) != 0x80)
+            starts.push_back(i);
+    if (starts.size() <= maxChars)
+        return s;
+    const size_t tail = maxChars * 11 / 20, head = maxChars - tail - 1;
+    // U+2026, as its UTF-8 bytes (not as characters: the source file's encoding must not matter)
+    return s.substr(0, starts[head]) + "\xE2\x80\xA6" + s.substr(starts[starts.size() - tail]);
+}
+
 std::optional<Tree> parseTree(std::string_view text, std::string *error)
 {
     auto j = json::parse(text, nullptr, false);

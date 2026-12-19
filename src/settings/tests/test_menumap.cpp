@@ -840,6 +840,20 @@ TEST_CASE("menu map: only the app's own pos= line counts as its place for a Wind
     CHECK_FALSE(isOwnPosLine("", head + "top)"));
 }
 
+// The "Place in this menu" drop-down showed "Before What's locking this..." with the ellipsis as
+// three other letters: the source held the character's UTF-8 bytes encoded a second time.
+TEST_CASE("menu map: a long drop-down label keeps both ends around a real ellipsis")
+{
+    CHECK(elideMiddle("After Copy") == "After Copy");
+    const std::string ellipsis = "\xE2\x80\xA6";
+    const auto cut = elideMiddle("Before What's locking this folder?");
+    CHECK(cut == "Before What'" + ellipsis + "ng this folder?");
+    CHECK(cut.find("\xC3\xA2") == std::string::npos); // no UTF-8 read as cp1252 and written again
+    // Cut between characters: a title in a script of two-byte letters stays valid UTF-8.
+    const auto ru = elideMiddle("\xD0\x9F\xD0\xBE\xD0\xBA\xD0\xB0\xD0\xB7\xD0\xB0\xD1\x82\xD1\x8C", 4);
+    CHECK(ru == "\xD0\x9F" + ellipsis + "\xD1\x82\xD1\x8C");
+}
+
 // Issue #28: "Menu with: ..." cut a Russian title at byte 20, inside a letter, and the UI
 // library stopped the app on the broken text.
 TEST_CASE("menu map: long titles are cut between characters")
